@@ -18,7 +18,6 @@ export const pages = [
   {to:'/admin/settings',label:'System settings',icon:'Settings',admin:true},
   {to:'/admin/audit',label:'Audit log',icon:'ScrollText',admin:true},
   {to:'/history', label:'Service history', icon:'History'},
-  {to:'/invoices', label:'Invoices', icon:'Receipt'}
 ];
 
 const menus={

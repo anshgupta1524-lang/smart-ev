@@ -34,7 +34,7 @@ export function AdminStats({data,report,csv}){
  const metrics=[
   ['Users',data.directory.length,Users,'/admin/users'],['Registered Vehicles',data.vehicles.length,CarFront,'/admin/vehicles'],
   ['Service Centres',data.service_centres.length,Store,'/admin/centres'],['Technicians',data.technicians.length,Wrench,'/admin/centres'],
-  ['Total Bookings',data.service_bookings.length,CalendarDays,'/admin/requests'],['Collection',totals(data.invoices.filter(i=>i.paid&&i.refund_status!=='refunded')),Coins,'/invoices'],
+  ['Total Bookings',data.service_bookings.length,CalendarDays,'/admin/requests'],['Collection',totals(data.invoices.filter(i=>i.paid&&i.refund_status!=='refunded')),Coins,'/admin/requests?status=paid'],
   ['Complaints',data.support_tickets.filter(x=>x.status==='open').length,CircleAlert,'/admin/tickets']
  ];
  const tools=<div className="bar board-actions">

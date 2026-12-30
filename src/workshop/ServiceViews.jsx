@@ -41,12 +41,13 @@ export default function ServiceViews({ data, jobs, forms, children, run }) {
   const active = scoped.filter(b => !finished.has(b.status));
   const history = scoped.filter(b => completed.has(b.id))
     .sort((a,b) => Date.parse(completed.get(b.id)) - Date.parse(completed.get(a.id)));
-  const rows = view === 'Service history' ? history :
-    view === 'Invoices' ? scoped.filter(b => bills.has(b.id)) : scoped;
+  const rows = view === 'Service history' ? history : scoped;
   const visible = rows.filter(b => {
     const v = cars.get(b.vehicle_id);
     const text = [data.directory?.find(p=>p.id===b.owner_id)?.full_name,b.id, v?.name, v?.registration, b.technician, centres.get(b.centre_id), b.service].join(' ');
     const matches = status==='open' ? !finished.has(b.status) :
+      status==='billed' ? bills.has(b.id) :
+      status==='paid' ? bills.get(b.id)?.paid && bills.get(b.id).refund_status!=='refunded' :
       status==='unpaid' ? bills.get(b.id)?.paid===false : !status || b.status===status;
     return (!params.get("booking")||params.get("booking")===b.id) && matches && text.toLowerCase().includes(query.trim().replace(/^#/,'').toLowerCase());
   });
@@ -67,10 +68,10 @@ export default function ServiceViews({ data, jobs, forms, children, run }) {
       {[
         ['Open bookings',active.length,'Bookings',CalendarDays],
         ['Completed',history.length,'Service history',CircleCheck],
-        ['Total invoiced',totals(invoices),'Invoices',Receipt],
-        ['Unpaid balance',totals(invoices.filter(i=>!i.paid)),'Invoices',Wallet]
+        ['Total invoiced',totals(invoices),'Bookings',Receipt],
+        ['Unpaid balance',totals(invoices.filter(i=>!i.paid)),'Bookings',Wallet]
       ].map(([label,value,target,Icon])=>{return <button key={label} type="button" onClick={()=>{
-        open(target,vehicle,label==='Open bookings'?'open':label==='Unpaid balance'?'unpaid':'');
+        open(target,vehicle,label==='Open bookings'?'open':label==='Unpaid balance'?'unpaid':label==='Total invoiced'?'billed':'');
       }}>
         <Icon aria-hidden="true" size={18}/>{label}<strong>{value}<ChevronRight aria-hidden="true" size={18}/></strong>
       </button>})}
@@ -89,10 +90,8 @@ export default function ServiceViews({ data, jobs, forms, children, run }) {
           </select>
           {view==='Bookings' && <select aria-label="Booking status" value={status} onChange={e=>setStatus(e.target.value)}>
             <option value="">All statuses</option><option value="open">Open bookings</option>
+            <option value="billed">Billed</option><option value="paid">Paid</option><option value="unpaid">Unpaid</option>
             {[...new Set(jobs.map(b=>b.status))].map(s=><option key={s}>{s}</option>)}
-          </select>}
-          {view==='Invoices' && <select aria-label="Payment status" value={status} onChange={e=>setStatus(e.target.value)}>
-            <option value="">All invoices</option><option value="unpaid">Unpaid</option>
           </select>}
           <input type="search" aria-label="Search service records" placeholder="Registration, reference, centre…" value={query} onChange={e=>setQuery(e.target.value)}/>
         </>}
@@ -104,13 +103,13 @@ export default function ServiceViews({ data, jobs, forms, children, run }) {
       </div> : view==='Service history' && visible.length ? <>
         <PageList key={search+query} items={visible} label={view} wrap={rows=>
           <div className="history-table" role="region" aria-label="Service history table" tabIndex={0}>
-            <table><thead><tr>{['Booking ID','Vehicle','Service Type','Service Date','Amount','Status','Invoice','Feedback'].map(x=><th key={x} scope="col">{x}</th>)}</tr></thead>
+            <table><thead><tr>{['Booking ID','Vehicle','Service Type','Service Date','Amount','Status',data.role==='owner'?'Feedback':'Details'].map(x=><th key={x} scope="col">{x}</th>)}</tr></thead>
             <tbody>{rows}</tbody></table>
           </div>}>
           {b=><tr key={b.id}><td>{ref(b.id)}</td><td>{cars.get(b.vehicle_id)?.name}</td><td>{b.service}</td>
             <td>{new Date(completed.get(b.id)).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'})}</td>
             <td>{bills.has(b.id)?money(bills.get(b.id).amount,bills.get(b.id).currency):'--'}</td><td><Status status={b.status}/></td>
-            <td><button className="quiet" disabled={!bills.has(b.id)} onClick={()=>navigate('/invoices?booking='+b.id)}>Invoice</button></td><td><button className="quiet" aria-expanded={detail===b.id} onClick={()=>setDetail(detail===b.id?null:b.id)}>{detail===b.id?'Close':data.role==='owner'?'Feedback':'View'}</button></td></tr>}
+            <td><button className="quiet" aria-expanded={detail===b.id} onClick={()=>setDetail(detail===b.id?null:b.id)}>{detail===b.id?'Close':data.role==='owner'?'Feedback':'View'}</button></td></tr>}
         </PageList>
         {visible.filter(b=>b.id===detail).map(children)}
       </> : <PageList key={search+query} items={visible} label={view}>{children}</PageList>}

@@ -18,10 +18,12 @@ try{
    }));
  });
  await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+ await page.locator('.board-hero').waitFor();
+ assert.equal(await page.locator('a[href^="/invoices"]').count(),0);
  await page.getByRole('button',{name:/Total invoiced.*₹118.00.*£10.00/}).waitFor();
  await page.getByRole('button',{name:/Unpaid balance.*₹118.00/}).click();
  await page.getByText(/GST .*18%.*₹18.00/).waitFor();
- await page.waitForURL('**/invoices?status=unpaid');
+ await page.waitForURL('**/tracking?status=unpaid');
  await page.locator('article').nth(1).waitFor({state:'detached'});
  await page.evaluate(()=>{window.print=()=>{window.target=document.querySelector('article.printing');};});
  await page.getByRole('button',{name:'Print / Save PDF'}).click();

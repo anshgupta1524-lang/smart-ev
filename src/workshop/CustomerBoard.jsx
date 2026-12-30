@@ -39,8 +39,8 @@ export default function CustomerBoard({data,scoped,vehicle,setVehicle,active,rat
  </div>
  <div className="board-extras">
   <article><h3>Upcoming service</h3>{next?<Link to={'/tracking?vehicle='+next.vehicle_id}>{next.service} · {day(next.appointment)}</Link>:<p>No upcoming visits.</p>}</article>
-  <button onClick={()=>open('Invoices')}>Total invoiced <b>{totals(invoices)}</b></button>
-  <button onClick={()=>open('Invoices',vehicle,'unpaid')}>Unpaid balance <b>{totals(invoices.filter(i=>!i.paid))}</b></button>
+  <button onClick={()=>open('Bookings',vehicle,'billed')}>Total invoiced <b>{totals(invoices)}</b></button>
+  <button onClick={()=>open('Bookings',vehicle,'unpaid')}>Unpaid balance <b>{totals(invoices.filter(i=>!i.paid))}</b></button>
  </div>
  {activity.length>0 && <details className="panel"><summary>Recent activity</summary>{activity.slice(0,5).map((a,i)=><p key={i}>{day(a.time)} · {a.text}</p>)}</details>}
  </>

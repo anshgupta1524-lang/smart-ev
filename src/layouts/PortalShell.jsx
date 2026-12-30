@@ -36,7 +36,7 @@ export default function PortalShell({admin,navItems,homeRoute='/',counts={},logo
       <header className="sticky top-0 z-[var(--z-sticky)] flex h-[var(--spacing-header)] items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur-sm md:px-8">
         <div className="flex min-w-0 items-center gap-3"><SidebarTrigger className="hidden md:inline-flex"/>{navItems.length>=5 && <Button variant="ghost" size="icon" type="button" aria-label="Open navigation" onClick={()=>setMobileOpen(true)} className="md:hidden"><AppIcon name="Menu" className="h-5 w-5"/></Button>}<span className="truncate text-xs font-medium text-muted-foreground hidden sm:inline">{admin?'Smart EV   |   Admin Panel':current}</span></div>
         {admin && <nav className="admin-shortcuts" aria-label="Admin tools">
-         <Link to="/admin/tickets">Complaints</Link><Link to="/admin/settings">System Settings</Link><Link to="/admin/audit">Audit Logs</Link><Link to="/invoices">Invoices</Link>
+         <Link to="/admin/tickets">Complaints</Link><Link to="/admin/settings">System Settings</Link><Link to="/admin/audit">Audit Logs</Link>
         </nav>}
         <div className="flex items-center gap-3">{actions}<div className="md:hidden">{logout}</div></div>
       </header>

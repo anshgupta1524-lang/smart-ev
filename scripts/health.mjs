@@ -12,7 +12,7 @@ async function get(path,type){
 }
 const html=await get('/',/text\/html/);
 assert.match(html,/<title>SmartEV<\/title>/);
-for(const path of ['/login','/reset-password','/tracking','/invoices','/admin/reports']){
+for(const path of ['/login','/reset-password','/tracking','/history','/admin/reports']){
   assert.equal(await get(path,/text\/html/),html,path);
 }
 const entry=html.match(/src="(\/assets\/[^"]+\.js)"/)?.[1];

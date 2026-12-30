@@ -24,7 +24,7 @@ function Summary({data,report}){
   const metrics=[
     ['Users',data.directory,'/admin/users'],['Vehicles',data.vehicles],['Centres',data.service_centres,'/admin/centres'],
     ['Technicians',data.technicians],['Bookings',data.service_bookings,'/admin/requests'],
-    ['Payments',data.payments.filter(p=>p.status==='paid'),'/invoices']
+    ['Payments',data.payments.filter(p=>p.status==='paid'),'/admin/requests?status=paid']
   ];
   const values=metrics.map(([label,rows,path])=>{
     const amount=list=>label==='Payments'?totals(list):list.length;
