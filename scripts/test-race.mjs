@@ -45,6 +45,12 @@ try{
   }
   await db.query(readFileSync(join('supabase/migrations',f),'utf8'));
  }
+ const sample=readFileSync('supabase/sample-technicians.sql','utf8');
+ await db.query(sample);
+ await db.query(sample);
+ const roster=await db.query('select count(t.id)::int as total from service_centres c left join technicians t on t.centre_id=c.id where c.active group by c.id');
+ assert(roster.rows.length>0 && roster.rows.every(r=>r.total===3));
+ console.log('PASS sample technicians',roster.rows.length*3,'after two runs');
  const indicators=await db.query(readFileSync('supabase/check-schema.sql','utf8'));
  assert.deepEqual(indicators.rows.filter(row=>!row.present),[]);
  const centre=(await db.query('select id from service_centres limit 1')).rows[0].id;

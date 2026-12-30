@@ -1,6 +1,6 @@
 import {money} from './billing';
 import { Parts } from './Centre';
-import { availableStaff } from './data';
+import { availableStaff, technicianName } from './data';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { SERVICE_TYPES } from '@/components/ev/presentation';
@@ -135,7 +135,7 @@ export function Tracking({b,data,run,centre}){
   }
   return <>
     {b.issue && <p>Issue · {b.issue}</p>}
-    {b.technician && <p>Technician · {b.technician}</p>}
+    {b.technician && <p>Technician · {technicianName(b.technician,data.role)}</p>}
     {b.estimate!=null && <strong>Repair estimate · {money(b.estimate,b.currency)} · Expected delivery {ist(b.estimated_completion)}</strong>}
     {b.estimate!=null && !data.invoices.some(i=>i.booking_id===b.id) && <p>Included discount: {money(b.discount||0,b.currency)}{b.currency==='INR'?' | GST included: '+(b.tax_rate||0)+'%':''}</p>}
     {index>=0 && <ol className="ev-progress" aria-label="Service progress">
@@ -159,7 +159,7 @@ export function Tracking({b,data,run,centre}){
     {!!targets.length && <form className="bar" key={b.status} onSubmit={progress}>
       {targets.includes('Vehicle received') && <label>Technician<select name="worker" required defaultValue="">
         <option value="">Select technician</option>
-        {free.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}
+        {free.map(t=><option key={t.id} value={t.id}>{technicianName(t.name,data.role)}</option>)}
       </select>{!free.length && (data.role==='admin'?<small>Ask this centre to make a technician available.</small>:<Link to="/team">Manage available technicians</Link>)}</label>}
       {estimate && <Parts code={b.currency} initial={data.inspection_reports.find(r=>r.booking_id===b.id)?.parts}/>}
       {(estimate||billing) && <label>{billing?'Invoice':'Estimate'} ({b.currency||'INR'}, final total)<input name="amount" type="number" min=".01" step=".01" max="99999999.99" required defaultValue={billing?b.estimate:undefined} readOnly={billing && b.estimate!=null}/></label>}

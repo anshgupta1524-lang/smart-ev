@@ -5,7 +5,7 @@ import {Users,CarFront,Store,Wrench,CalendarDays,Coins,CircleAlert} from 'lucide
 import {Chart,months,currentMonth,series,day,Status,ref,monthKey} from './BoardCharts';
 import {money,totals} from './billing';
 import BoardPhoto from './BoardPhoto';
-import {adminSave,createManagedRecord,demo} from './data';
+import {adminSave,createManagedRecord,demo,technicianName,availableStaff} from './data';
 import {PageList} from './Pager';
 
 const date=v=>v?day(v):'—';
@@ -87,8 +87,9 @@ export function Management({data,view,run,submit,UserRow,CentreForm}){
  const users=view==='Users',centres=view==='Centres';
  const list=users?data.directory:centres?data.service_centres:data.vehicles;
  const rows=list.filter(r=>[...Object.values(r),...(!users&&!centres?[owner(data,r)?.full_name,owner(data,r)?.phone]:[])].join(' ').toLowerCase().includes(search.toLowerCase().trim()));
+ const available=new Set(centres?availableStaff(data).map(t=>t.id):[]);
  const selected=list.find(r=>r.id===editing);
- const headings=users?['#','Customer Name','Email','Phone','Registered On','Status','Action']:centres?['#','Service Centre','Location','Working Hours','Capacity / hr','Service Pricing','Status']:['#','Vehicle No.','Model','Owner','Owner Phone','Registered On','Status'];
+ const headings=users?['#','Customer Name','Email','Phone','Registered On','Status','Action']:centres?['#','Service Centre','Technicians','Location','Working Hours','Capacity / hr','Service Pricing','Status']:['#','Vehicle No.','Model','Owner','Owner Phone','Registered On','Status'];
  const title=users?'Customer':centres?'Service Centre':'Vehicle';
  function add(e){
   e.preventDefault();
@@ -116,7 +117,12 @@ export function Management({data,view,run,submit,UserRow,CentreForm}){
    return <tr key={r.id}><td>{ref(r.id)}</td>{users?<><td><button className="table-link" onClick={()=>edit(r.id)}>{r.full_name||r.id}</button></td><td>{r.email||'—'}</td><td>{r.phone||'—'}</td><td>{date(r.created_at)}</td><td>{badge}</td>
     <td>{r.role==='admin'?'Admin':<button className="quiet" onClick={()=>{
      if(confirm('Change account access?'))run(()=>adminSave(data,'ev_admin_profile',{subject:r.id,display_name:r.full_name||'',mobile:r.phone||'',new_role:r.role,centre:r.centre_id,enabled:!enabled}),'User saved')
-    }}>{enabled?'Block':'Activate'}</button>}</td></>:centres?<><td><button className="table-link" onClick={()=>edit(r.id)}>{r.name}</button></td><td>{r.address||'—'}</td><td>{r.opens??9}:00 – {r.closes??18}:00</td><td>{r.capacity??1}</td><td>{Object.entries(r.rates||{}).map(([k,v])=><div key={k}>{k} · {money(v,r.currency)}</div>)}</td><td>{badge}</td></>:<>
+    }}>{enabled?'Block':'Activate'}</button>}</td></>:centres?<><td><button className="table-link" onClick={()=>edit(r.id)}>{r.name}</button></td><td>
+     {data.technicians.filter(t=>t.centre_id===r.id).map(t=><div key={t.id}>
+      <span>{technicianName(t.name,data.role)}</span> <small>({!t.available?'Unavailable':available.has(t.id)?'Available':'Busy'})</small>
+     </div>)}
+     {!data.technicians.some(t=>t.centre_id===r.id)&&'No technicians'}
+    </td><td>{r.address||'—'}</td><td>{r.opens??9}:00 – {r.closes??18}:00</td><td>{r.capacity??1}</td><td>{Object.entries(r.rates||{}).map(([k,v])=><div key={k}>{k} · {money(v,r.currency)}</div>)}</td><td>{badge}</td></>:<>
     <td><Link to={'/admin/requests?vehicle='+r.id}>{r.registration}</Link></td><td>{r.name}</td><td>{customer?.full_name||'—'}</td><td>{customer?.phone||'—'}</td><td>{date(r.created_at)}</td><td>{badge}</td></>}</tr>
   }}</PageList><p className="record-count">{rows.length} records</p></div>
   {!users&&!centres && <BoardPhoto scene="reset"/>}</div>

@@ -298,6 +298,10 @@ export async function photoLinks(id){
 }
 
 export const partsCost=parts=>parts.reduce((n,x)=>n+x.quantity*Math.round(x.unit_price*100),0);
+export function technicianName(name,role){
+  if(!name || role!=='admin')return name;
+  return 'Er. '+name.trim().replace(/^(?:er\.?\s+)+/i,'');
+}
 export function availableStaff(data){
   const busy=new Set(data.service_bookings.filter(b=>['Vehicle received','Inspection','Awaiting approval','Revision requested','Repair approved','In Progress','Quality Check'].includes(b.status)).map(b=>b.technician_id));
   return (data.technicians??[]).filter(t=>t.available && !busy.has(t.id));

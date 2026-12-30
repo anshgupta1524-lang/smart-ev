@@ -11,6 +11,7 @@ try{
  await customer.evaluate(()=>{
   const time=new Date().toISOString();
   localStorage.setItem('smartev.workshop.v1',JSON.stringify({
+   technicians:[{id:'tech1',name:'Aarav Sharma',centre_id:'central',available:true},{id:'tech2',name:'Er. Priya Verma',centre_id:'central',available:true}],
    vehicles:[{id:'car',name:'Sample EV',registration:'EV123'}],
    service_centres:[{id:'central',name:'SmartEV Central'}],
    service_bookings:[{id:'testbooking',vehicle_id:'car',centre_id:'central',created_at:time,appointment:time,status:'Pending Approval',service:'Battery Inspection'}],
@@ -27,11 +28,15 @@ try{
  await admin.getByRole('button',{name:'Sign In',exact:true}).click();
  await admin.getByRole('heading',{name:'Dashboard'}).waitFor();
  assert.deepEqual(await sidebar(admin),['Dashboard','Customer Management','Vehicle Management','Service Requests','Service Management','Reports & Analytics']);
+ await admin.locator('a[title="Service Management"]').click();
+ await admin.getByText('Er. Aarav Sharma',{exact:true}).waitFor();
+ await admin.getByText('Er. Priya Verma',{exact:true}).waitFor();
  await admin.locator('a[title="Vehicle Management"]').click();
  await admin.getByText('EV123').waitFor();
  await admin.locator('a[title="Service Requests"]').click();
  await admin.getByRole('button',{name:'Approve',exact:true}).click();
  await customer.locator('article .bar strong').filter({hasText:'Confirmed'}).first().waitFor();
+ assert.deepEqual(await admin.locator('select[name=worker] option').allTextContents(),['Select technician','Er. Aarav Sharma','Er. Priya Verma']);
  await customer.goto(origin+'/admin/requests');
  await customer.waitForURL('**/login');
  assert.equal(await customer.locator('article').count(),0);
