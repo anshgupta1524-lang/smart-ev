@@ -19,7 +19,7 @@ export function Centre({data,run,view}){
       run(async()=>{if(!name)throw Error('Enter a name.');await manage(data,'add',null,{name});form.reset();},'Technician added');
     }}>
       <h2>{centre.name} · {free.length} available</h2>
-      <label>Technician name<input required name="name" maxLength={100}/></label>
+      <label>Technician name<input required name="name" placeholder="Enter technician name" maxLength={100}/></label>
       <button>Add technician</button>
     </form>
     {data.technicians.map(t=><form key={t.id+t.name} className="panel" onSubmit={e=>{
@@ -28,7 +28,7 @@ export function Centre({data,run,view}){
       run(async()=>{if(!name)throw Error('Enter a name.');await manage(data,'edit',t.id,{name});},'Name updated');
     }}>
       <div className="bar">
-        <label>Technician<input name="name" defaultValue={t.name} required maxLength={100}/></label>
+        <label>Technician<input name="name" placeholder="Enter technician name" defaultValue={t.name} required maxLength={100}/></label>
         <button className="quiet">Save name</button>
         <strong>{!t.available?'Off duty':free.includes(t)?'Available':'Assigned'}</strong>
         <button type="button" onClick={()=>run(()=>manage(data,'edit',t.id,{available:!t.available}),'Availability updated')}>{t.available?'Set off duty':'Set available'}</button>
@@ -46,16 +46,16 @@ export function Centre({data,run,view}){
       await manage(data,'settings',centre.id,values);
     },'Centre settings saved');
   }}>
-    <label>Centre name<input required name="name" defaultValue={centre.name} maxLength={100}/></label>
-    <label>Address<input name="address" defaultValue={centre.address??''} maxLength={500}/></label>
-    <label>Phone<input name="phone" pattern="[+]?[0-9]{7,15}" defaultValue={centre.phone??''}/></label>
+    <label>Centre name<input required name="name" placeholder="Enter service centre name" defaultValue={centre.name} maxLength={100}/></label>
+    <label>Address<input name="address" placeholder="Street, city and PIN code" defaultValue={centre.address??''} maxLength={500}/></label>
+    <label>Phone<input name="phone" placeholder="Enter centre phone number" pattern="[+]?[0-9]{7,15}" defaultValue={centre.phone??''}/></label>
     <div className="pair">
-      <label>Opening hour · IST<input name="opens" required type="number" min="0" max="23" defaultValue={centre.opens??9}/></label>
-      <label>Closing hour · IST<input name="closes" required type="number" min="1" max="24" defaultValue={centre.closes??18}/></label>
+      <label>Opening hour · IST<input name="opens" placeholder="e.g. 9" required type="number" min="0" max="23" defaultValue={centre.opens??9}/></label>
+      <label>Closing hour · IST<input name="closes" placeholder="e.g. 18" required type="number" min="1" max="24" defaultValue={centre.closes??18}/></label>
     </div>
-    <label>Bookings per hour<input name="capacity" required type="number" min="1" max="50" defaultValue={centre.capacity??1}/></label>
+    <label>Bookings per hour<input name="capacity" placeholder="e.g. 3" required type="number" min="1" max="50" defaultValue={centre.capacity??1}/></label>
     <h2>Starting prices - {centre.currency||'INR'}</h2>
-    <div className="pair">{SERVICE_TYPES.map(s=><label key={s}>{s}<input name={s} type="number" min="0" step="0.01" max="99999999" defaultValue={centre.rates?.[s]??''}/></label>)}</div>
+    <div className="pair">{SERVICE_TYPES.map(s=><label key={s}>{s}<input name={s} placeholder="Starting price" type="number" min="0" step="0.01" max="99999999" defaultValue={centre.rates?.[s]??''}/></label>)}</div>
     <button>Save centre</button>
   </form>;
   const jobs=data.service_bookings;
@@ -89,9 +89,9 @@ export function Parts({initial,code='INR'}){
   return <div className="grid w-full gap-3">
     <input type="hidden" name="parts" value={JSON.stringify(items)}/>
     {items.map((item,i)=><div className="bar" key={i}>
-      <label>Part<input required maxLength={200} value={item.description} onChange={e=>edit(i,'description',e.target.value)}/></label>
-      <label>Quantity<input type="number" min="1" max="100000" required value={item.quantity||''} onChange={e=>edit(i,'quantity',e.target.value)}/></label>
-      <label>Unit price ({code})<input type="number" required min="0" max="99999999" step="0.01" value={item.unit_price??''} onChange={e=>edit(i,'unit_price',e.target.value)}/></label>
+      <label>Part<input required maxLength={200} placeholder="e.g. Brake pads" value={item.description} onChange={e=>edit(i,'description',e.target.value)}/></label>
+      <label>Quantity<input type="number" min="1" max="100000" required placeholder="Qty" value={item.quantity||''} onChange={e=>edit(i,'quantity',e.target.value)}/></label>
+      <label>Unit price ({code})<input type="number" required min="0" max="99999999" step="0.01" placeholder="Price per part" value={item.unit_price??''} onChange={e=>edit(i,'unit_price',e.target.value)}/></label>
       <button className="quiet" type="button" onClick={()=>setItems(items.filter((_,j)=>i!==j))}>Remove part</button>
     </div>)}
     <div className="bar"><button className="quiet" type="button" disabled={items.length>=30} onClick={()=>setItems([...items,{description:'',quantity:1,unit_price:null}])}>Add spare part</button>

@@ -9,7 +9,7 @@ function Field({label,icon:Icon,type='text',showLabel=false,...props}){
  const [visible,toggle]=useState(false);
  return <div className="access-field">
  {showLabel && <label htmlFor={id}>{label}</label>}
- <div className="access-input"><Icon size={19} aria-hidden="true"/><input id={id} aria-label={showLabel?undefined:label} placeholder={showLabel?undefined:label} required type={visible?'text':type} {...props}/>
+ <div className="access-input"><Icon size={19} aria-hidden="true"/><input id={id} aria-label={showLabel?undefined:label} placeholder={showLabel?(type==='email'?'Enter your email':'Enter your password'):label} required type={visible?'text':type} {...props}/>
  {type==='password' && <button type="button" aria-label={(visible?'Hide ':'Show ')+label} aria-controls={id} onClick={()=>toggle(!visible)}>{visible?<EyeOff size={18}/>:<Eye size={18}/>}</button>}</div></div>
 }
 const titles = {

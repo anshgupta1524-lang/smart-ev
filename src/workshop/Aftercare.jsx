@@ -47,9 +47,9 @@ function Maintenance({data,run}){
     }}>
       <h2>Add maintenance reminder</h2>
       <p>Example interval · 180 days from {last?'last recorded service':base?'purchase':'today'} or 10,000 km from the current reading. Adjust to your service manual.</p>
-      <label>Reminder<input required name="title" maxLength={120} defaultValue="General service"/></label>
+      <label>Reminder<input required name="title" placeholder="e.g. Battery check" maxLength={120} defaultValue="General service"/></label>
       <label>Due date<input type="date" name="due" required defaultValue={due}/></label>
-      <label>Due at km<input name="km" type="number" min="1" max="2147483647" defaultValue={car.odometer_km!=null?car.odometer_km+10000:''}/></label>
+      <label>Due at km<input name="km" placeholder="e.g. 15000" type="number" min="1" max="2147483647" defaultValue={car.odometer_km!=null?car.odometer_km+10000:''}/></label>
       <button>Save reminder</button>
     </form>
   </>;
@@ -78,9 +78,9 @@ function Profile({data,run}){
     }}>
       {avatar && <img src={avatar} alt="Profile" className="size-20 rounded-full object-cover"/>}
       <label>Profile picture<input type="file" name="avatar" accept="image/png,image/jpeg,image/webp"/></label>
-      <label>Full name<input required name="name" maxLength={100} defaultValue={data.full_name??''}/></label>
-      <label>Phone<input name="phone" pattern="([+]91)?[6-9][0-9]{9}" defaultValue={data.phone??''}/></label>
-      <label>Address<input name="address" maxLength={500} defaultValue={data.address??''}/></label>
+      <label>Full name<input required name="name" placeholder="Enter full name" maxLength={100} defaultValue={data.full_name??''}/></label>
+      <label>Phone<input name="phone" placeholder="Enter 10-digit mobile number" pattern="([+]91)?[6-9][0-9]{9}" defaultValue={data.phone??''}/></label>
+      <label>Address<input name="address" placeholder="Street, city and PIN code" maxLength={500} defaultValue={data.address??''}/></label>
       <label>Default vehicle<select name="vehicle" defaultValue={data.default_vehicle_id||''}><option value="">No preference</option>{data.vehicles.map(v=><option key={v.id} value={v.id}>{v.registration}</option>)}</select></label>
       <label><input type="checkbox" name="email" defaultChecked={data.email_alerts??true}/> Queue email alerts</label>
       <small>In-app alerts are active. Email delivery requires a configured sender.</small>
@@ -105,7 +105,7 @@ export function Review({b,data,run}){
       run(()=>aftercare(data,'reviews',{booking_id:b.id,rating:Number(v.rating),feedback:v.feedback.trim()}),'Review saved');
     }}>
       <label>Rating<select name="rating">{[5,4,3,2,1].map(n=><option key={n}>{n}</option>)}</select></label>
-      <label>Feedback<input name="feedback" maxLength={1000}/></label><button>Submit review</button>
+      <label>Feedback<input name="feedback" placeholder="How was your service experience?" maxLength={1000}/></label><button>Submit review</button>
     </form>
   </details>;
 }
@@ -132,7 +132,7 @@ export default function Aftercare({data,run,view}){
       const message=new FormData(form).get('message').trim();
       run(async()=>{if(!message)throw Error('Enter your question.');await aftercare(data,'support_tickets',{message});form.reset();},'Ticket submitted');
     }}>
-      <label>Question or complaint<textarea className="block w-full rounded border p-3" name="message" required maxLength={3000}/></label>
+      <label>Question or complaint<textarea className="block w-full rounded border p-3" name="message" placeholder="Describe the issue and include your booking ID if available" required maxLength={3000}/></label>
       <button>Submit ticket</button>
     </form>
     <PageList items={data.support_tickets}>{t=><article className="panel" key={t.id}><h2>#{t.id.slice(0,8)} · {t.status}</h2><p>{t.message}</p>{t.reply && <p>Reply · {t.reply}</p>}</article>}</PageList>

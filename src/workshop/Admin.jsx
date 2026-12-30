@@ -94,8 +94,8 @@ function UserRow({p,data,submit}){
         subject:p.id,display_name:v.name.trim(),mobile:v.phone.trim(),new_role:role,centre:role==='centre'?v.centre:null,enabled
       }),'User saved',role!==p.role||enabled!==p.active?'Change this user’s access?':null)}>
         <div className="pair">
-          <label>Full name<input name="name" maxLength={100} defaultValue={p.full_name??''}/></label>
-          <label>Phone<input name="phone" pattern="([+]91)?[6-9][0-9]{9}" defaultValue={p.phone??''}/></label>
+          <label>Full name<input name="name" placeholder="Enter full name" maxLength={100} defaultValue={p.full_name??''}/></label>
+          <label>Phone<input name="phone" placeholder="Enter 10-digit mobile number" pattern="([+]91)?[6-9][0-9]{9}" defaultValue={p.phone??''}/></label>
           <label>Role<select value={role} onChange={e=>setRole(e.target.value)}><option value="owner">Owner</option><option value="centre">Centre manager</option></select></label>
           {role==='centre' && <label>Assigned centre<select name="centre" required defaultValue={p.centre_id||''}>
             <option value="">Choose centre</option>{data.service_centres.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}
@@ -116,18 +116,18 @@ function CentreForm({c,submit}){
       return {subject:c.id??null,currency:v.currency,title:v.title.trim(),street:v.street.trim(),mobile:v.mobile.trim(),enabled:!!v.active,
         opening:Number(v.opens),closing:Number(v.closes),bays:Number(v.bays),prices};
     },'Centre saved')}>
-      <label>Centre name<input required name="title" defaultValue={c.name} maxLength={100}/></label>
-      <label>Address<input name="street" defaultValue={c.address??''} maxLength={500}/></label>
-      <label>Phone<input name="mobile" defaultValue={c.phone??''} pattern="([+]91[ ]?)?[6-9][0-9]{9}"/></label>
+      <label>Centre name<input required name="title" placeholder="Enter service centre name" defaultValue={c.name} maxLength={100}/></label>
+      <label>Address<input name="street" placeholder="Street, city and PIN code" defaultValue={c.address??''} maxLength={500}/></label>
+      <label>Phone<input name="mobile" placeholder="Enter 10-digit mobile number" defaultValue={c.phone??''} pattern="([+]91[ ]?)?[6-9][0-9]{9}"/></label>
       <div className="pair">
-        <label>Opens · IST<input name="opens" type="number" min="0" max="23" required defaultValue={c.opens??9}/></label>
-        <label>Closes · IST<input name="closes" type="number" min="1" max="24" required defaultValue={c.closes??18}/></label>
+        <label>Opens · IST<input name="opens" placeholder="e.g. 9" type="number" min="0" max="23" required defaultValue={c.opens??9}/></label>
+        <label>Closes · IST<input name="closes" placeholder="e.g. 18" type="number" min="1" max="24" required defaultValue={c.closes??18}/></label>
       </div>
-      <label>Bookings per hour<input name="bays" type="number" min="1" max="50" required defaultValue={c.capacity??1}/></label>
+      <label>Bookings per hour<input name="bays" placeholder="e.g. 3" type="number" min="1" max="50" required defaultValue={c.capacity??1}/></label>
       <label><input name="active" type="checkbox" defaultChecked={c.active!==false}/> Accept appointments</label>
       {!c.id && <input type="hidden" name="currency" value="INR"/>}
       <h2>Starting prices {c.id && (c.currency||'INR')}</h2>
-      <div className="pair">{SERVICE_TYPES.map(s=><label key={s}>{s}<input name={s} type="number" min="0" max="99999999" step="0.01" defaultValue={c.rates?.[s]??''}/></label>)}</div>
+      <div className="pair">{SERVICE_TYPES.map(s=><label key={s}>{s}<input name={s} placeholder="Starting price" type="number" min="0" max="99999999" step="0.01" defaultValue={c.rates?.[s]??''}/></label>)}</div>
       <button>{c.id?'Save centre':'Create centre'}</button>
     </form>
   </details>;
@@ -152,7 +152,7 @@ export default function Admin({data,run,view}){
     <h2>Appointment requests</h2>
     <label><input name="open" type="checkbox" defaultChecked={data.settings.booking_open}/> Allow new bookings</label>
     <p>Existing appointments stay accessible while new requests are paused.</p>
-    <label>Portal announcement<input name="message" maxLength={300} defaultValue={data.settings.announcement}/></label>
+    <label>Portal announcement<input name="message" placeholder="Enter a notice for customers" maxLength={300} defaultValue={data.settings.announcement}/></label>
     <button>Save settings</button>
   </form>;
   const rows=({'Vehicle Management':data.vehicles,Users:data.directory,Centres:data.service_centres,Complaints:data.support_tickets,'Audit log':data.audit_logs})[view]??[];
@@ -165,7 +165,7 @@ export default function Admin({data,run,view}){
         <h2>{row.status} · {data.directory.find(p=>p.id===row.owner_id)?.full_name||row.owner_id}</h2>
         <p>{row.message}</p>
         {row.status==='open'?<form className="grid gap-2" onSubmit={submit('ev_reply',v=>({ticket:row.id,answer:v.answer.trim()}),'Complaint resolved')}>
-          <label>Reply<input required name="answer" maxLength={3000}/></label><button>Resolve complaint</button>
+          <label>Reply<input required name="answer" placeholder="Explain how the issue was resolved" maxLength={3000}/></label><button>Resolve complaint</button>
         </form>:<p>{row.reply}</p>}
       </section>;
       return <section className="panel" key={row.id}>

@@ -5,6 +5,10 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { add, vehicleAction, attach, documentUrl, removeDocument, demo } from './data';
 
+const specHints={
+  vin:'17-character VIN', model_year:'e.g. 2024', odometer_km:'e.g. 12000',
+  battery_kwh:'e.g. 40.5', battery_health:'e.g. 95'
+};
 const optional=[
  ['vin','VIN','text'],['model_year','Model year','number',1900,2100],
  ['purchase_date','Purchase date','date'],['odometer_km','Odometer (km)','number',0,2147483647],
@@ -45,7 +49,7 @@ function Editor({car={},run,close}){
     </div>
     <details open><summary>Specifications and warranty</summary>
       <div className="pair mt-3">{optional.map(([key,label,type,min,max])=>
-        <label key={key}>{label}<input name={key} type={type} defaultValue={car[key]??''}
+        <label key={key}>{label}<input name={key} placeholder={specHints[key]} type={type} defaultValue={car[key]??''}
           pattern={key==='vin'?'[A-HJ-NPR-Za-hj-npr-z0-9]{17}':undefined}
           title={key==='vin'?'17 characters, excluding I, O and Q':undefined}
           min={key==='odometer_km'?car.odometer_km??0:min} max={key==='purchase_date'?localDay():max}

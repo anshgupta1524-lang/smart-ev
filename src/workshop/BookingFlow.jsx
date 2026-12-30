@@ -89,7 +89,7 @@ export function BookingFlow({data,chosen,run}){
       <Calendar centre={centre} value={time} onChange={setTime} revision={data}/>
     </>}
     {step===2 && <>
-      <label>Symptoms or requests<textarea className="block w-full rounded-lg border p-3" rows={4} maxLength={2000} value={issue} onChange={e=>setIssue(e.target.value)}/></label>
+      <label>Symptoms or requests<textarea placeholder="Describe the problem, when it started and any warning lights." className="block w-full rounded-lg border p-3" rows={4} maxLength={2000} value={issue} onChange={e=>setIssue(e.target.value)}/></label>
       <label>Issue photo · optional ({demo?1:5} MB)<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setFile(e.target.files[0])}/></label>
       {file?.name}
     </>}
@@ -162,12 +162,12 @@ export function Tracking({b,data,run,centre}){
         {free.map(t=><option key={t.id} value={t.id}>{technicianName(t.name,data.role)}</option>)}
       </select>{!free.length && (data.role==='admin'?<small>Ask this centre to make a technician available.</small>:<Link to="/team">Manage available technicians</Link>)}</label>}
       {estimate && <Parts code={b.currency} initial={data.inspection_reports.find(r=>r.booking_id===b.id)?.parts}/>}
-      {(estimate||billing) && <label>{billing?'Invoice':'Estimate'} ({b.currency||'INR'}, final total)<input name="amount" type="number" min=".01" step=".01" max="99999999.99" required defaultValue={billing?b.estimate:undefined} readOnly={billing && b.estimate!=null}/></label>}
-      {estimate && <label>Discount included<input name="rebate" type="number" min="0" max="99999999" step=".01" defaultValue="0"/></label>}
-      {estimate && b.currency==='INR' && <label>GST included (%)<input name="tax" type="number" min="0" max="100" step=".01" defaultValue="0"/></label>}
+      {(estimate||billing) && <label>{billing?'Invoice':'Estimate'} ({b.currency||'INR'}, final total)<input name="amount" placeholder="Enter final amount" type="number" min=".01" step=".01" max="99999999.99" required defaultValue={billing?b.estimate:undefined} readOnly={billing && b.estimate!=null}/></label>}
+      {estimate && <label>Discount included<input name="rebate" placeholder="Enter discount amount" type="number" min="0" max="99999999" step=".01" defaultValue="0"/></label>}
+      {estimate && b.currency==='INR' && <label>GST included (%)<input name="tax" placeholder="Enter GST percentage" type="number" min="0" max="100" step=".01" defaultValue="0"/></label>}
       {estimate && <label>Expected delivery · IST<input name="eta" type="datetime-local" required/></label>}
       {billing && data.role==='centre' && <label><input name="paid" type="checkbox"/> Paid</label>}
-      <label>{estimate?'Diagnosis':quality?'Quality check notes':'Remarks'}<input name="note" maxLength={1800} required={estimate||quality}/></label>
+      <label>{estimate?'Diagnosis':quality?'Quality check notes':'Remarks'}<input name="note" placeholder={estimate?"Describe findings and required repairs":quality?"Enter checks performed and results":"Add a service update"} maxLength={1800} required={estimate||quality}/></label>
       {targets.map(t=><button key={t} value={t} className={['Cancelled','Rejected','Revision requested'].includes(t)?'quiet':''}>{labels[t]||'Move to '+t}</button>)}
     </form>}
     {data.role!=='admin' && <details><summary>Service photos</summary>

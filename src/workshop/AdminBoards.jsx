@@ -78,7 +78,7 @@ function CustomerRegistration(){
   }}>Copy signup link</button>
   <span role="status">{message}</span>
   {['localhost','127.0.0.1'].includes(location.hostname)&&<small>This link works on this computer only.</small>}
-  {available===null?<p role="status">Checking email invitations...</p>:available?<><label>Full name<input required name="name" maxLength={100}/></label><label>Email<input type="email" name="email" required/></label><label>Phone<input type="tel" required name="phone" pattern="([+]91)?[6-9][0-9]{9}"/></label><button>Send invitation</button></>:<p>Email invitations are unavailable. Customers can sign up with the link above.</p>}
+  {available===null?<p role="status">Checking email invitations...</p>:available?<><label>Full name<input required name="name" placeholder="Enter full name" maxLength={100}/></label><label>Email<input type="email" name="email" placeholder="Enter email address" required/></label><label>Phone<input type="tel" required name="phone" placeholder="Enter 10-digit mobile number" pattern="([+]91)?[6-9][0-9]{9}"/></label><button>Send invitation</button></>:<p>Email invitations are unavailable. Customers can sign up with the link above.</p>}
  </>
 }
 
