@@ -1,0 +1,12 @@
+import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, BarChart, Bar } from 'recharts';
+import { MONTHS, SERVICE_TYPES, money } from './presentation';
+import { Panel } from './Primitives';
+export function SpendChart({values,code='GBP'}) {
+  const money=v=>new Intl.NumberFormat(code==='INR'?'en-IN':'en-GB',{style:'currency',currency:code}).format(v);
+  const data=MONTHS.map((m,i)=>({name:m.slice(0,3),amount:Number(values?.[`month${i}`] ?? 0)}));
+  return <Panel><div className="mb-5 flex items-center justify-between"><div><h2 className="font-heading text-base font-bold">Maintenance expenditure</h2><p className="mt-1 text-xs text-muted-foreground">Recorded invoices · current calendar year</p></div><span className="text-xs text-muted-foreground">{code}</span></div><div className="h-40 md:h-52" role="img" aria-label={`Monthly invoice totals: ${data.map(x=>`${x.name} ${money(x.amount)}`).join(', ')}`}><ResponsiveContainer width="100%" height="100%"><AreaChart data={data} margin={{left:-20,right:12,top:5,bottom:0}}><XAxis dataKey="name" tick={{fill:'var(--muted-foreground)',fontSize:10}} axisLine={false} tickLine={false} interval={2}/><YAxis tick={{fill:'var(--muted-foreground)',fontSize:10}} axisLine={false} tickLine={false}/><Tooltip formatter={v=>money(v)} contentStyle={{background:'var(--popover)',border:'1px solid var(--border)',borderRadius:8,color:'var(--popover-foreground)'}}/><Area type="monotone" dataKey="amount" stroke="var(--chart-1)" fill="var(--chart-1)" fillOpacity={0.08} strokeWidth={2} isAnimationActive={false}/></AreaChart></ResponsiveContainer></div></Panel>;
+}
+export function TypesChart({values}) {
+  const data=SERVICE_TYPES.map((s,i)=>({name:s.replace('Inspection','check').replace('Maintenance','service'),count:Number(values?.[`type${i}`] ?? 0)}));
+  return <Panel><h2 className="font-heading text-base font-bold">Your service mix</h2><p className="mb-4 mt-1 text-xs text-muted-foreground">All recorded bookings</p><div className="h-56"><ResponsiveContainer width="100%" height="100%"><BarChart data={data} layout="vertical" margin={{left:0,right:12}}><XAxis type="number" allowDecimals={false} hide/><YAxis dataKey="name" type="category" width={132} tick={{fill:'var(--muted-foreground)',fontSize:10}} axisLine={false} tickLine={false}/><Tooltip contentStyle={{background:'var(--popover)',border:'1px solid var(--border)',color:'var(--popover-foreground)'}}/><Bar dataKey="count" fill="var(--chart-2)" radius={[0,3,3,0]} isAnimationActive={false}/></BarChart></ResponsiveContainer></div></Panel>;
+}

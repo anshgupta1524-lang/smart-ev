@@ -1,0 +1,22 @@
+{
+ "_meta":{
+  "make_c":{"type":"Text","label":"Make","required":true},
+  "model_c":{"type":"Text","label":"Model","required":true},
+  "registrationNumber_c":{"type":"Text","label":"Registration Number","required":true},
+  "vin_c":{"type":"Text","label":"VIN","required":true},
+  "purchaseDate_c":{"type":"Date","label":"Purchase Date","required":true},
+  "manufacturingYear_c":{"type":"Number","label":"Manufacturing Year","required":true},
+  "odometerReading_c":{"type":"Number","label":"Odometer Reading"},
+  "batteryCapacityKwh_c":{"type":"Decimal","label":"Battery Capacity Kwh","precision":1},
+  "batteryWarrantyExpiry_c":{"type":"Date","label":"Battery Warranty Expiry"},
+  "vehicleWarrantyExpiry_c":{"type":"Date","label":"Vehicle Warranty Expiry"},
+  "maintenanceStatus_c":{"type":"Picklist","label":"Maintenance Status","required":true,"values":"Active Service,Scheduled,Up To Date,Overdue"},
+  "vehicleColor_c":{"type":"Text","label":"Vehicle Color"},
+  "vehiclePhoto_c":{"type":"Files","label":"Vehicle Photo","supportMultipleValues":true,"supportedExtensions":["jpg","jpeg","png","webp"],"maxValue":5120}
+ },
+ "records":[
+  {"Id":"bfed7c68-795a-4975-8ad8-aafe48418bc1","Name":"Tesla Model 3","make_c":"Tesla","model_c":"Model 3 Long Range","registrationNumber_c":"EV 24 ALEX","vin_c":"5YJ3E1EA8PF428731","purchaseDate_c":"2024-04-18","manufacturingYear_c":2024,"odometerReading_c":28460,"batteryCapacityKwh_c":75,"batteryWarrantyExpiry_c":"2032-04-18","vehicleWarrantyExpiry_c":"2028-04-18","maintenanceStatus_c":"Active Service","vehicleColor_c":"Pearl white","vehiclePhoto_c":[],"Owner":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"CreatedOn":"2026-09-12T09:00:00Z","CreatedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"ModifiedOn":"2026-11-26T09:20:00Z","ModifiedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"}},
+  {"Id":"f0c88cea-f0cb-43ad-a053-daef6194a212","Name":"Hyundai IONIQ 5","make_c":"Hyundai","model_c":"IONIQ 5","registrationNumber_c":"EV 22 ION","vin_c":"KM8KNDAF7NU104826","purchaseDate_c":"2022-12-15","manufacturingYear_c":2022,"odometerReading_c":46210,"batteryCapacityKwh_c":77.4,"batteryWarrantyExpiry_c":"2030-12-15","vehicleWarrantyExpiry_c":"2026-12-15","maintenanceStatus_c":"Scheduled","vehicleColor_c":"Digital teal","vehiclePhoto_c":[],"Owner":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"CreatedOn":"2026-10-05T10:00:00Z","CreatedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"ModifiedOn":"2026-11-25T10:00:00Z","ModifiedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"}},
+  {"Id":"1aba0830-10e9-490b-83e5-ac72b1aa1e03","Name":"Nissan LEAF","make_c":"Nissan","model_c":"LEAF e+","registrationNumber_c":"EV 21 LEAF","vin_c":"1N4BZ1CP6MC304615","purchaseDate_c":"2021-06-10","manufacturingYear_c":2021,"odometerReading_c":58120,"batteryCapacityKwh_c":62,"batteryWarrantyExpiry_c":"2029-06-10","vehicleWarrantyExpiry_c":"2026-06-10","maintenanceStatus_c":"Overdue","vehicleColor_c":"Gun metallic","vehiclePhoto_c":[],"Owner":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"CreatedOn":"2026-11-01T10:00:00Z","CreatedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"ModifiedOn":"2026-11-20T10:00:00Z","ModifiedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"}}
+ ]
+}

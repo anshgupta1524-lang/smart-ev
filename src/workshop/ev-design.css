@@ -1,0 +1,104 @@
+[data-slot="sidebar-wrapper"],[data-sidebar="sidebar"],[data-slot="sidebar"],[data-slot="sidebar-inset"]{
+ --sidebar:#041f30;--sidebar-foreground:#f4fbff;--sidebar-accent:#087b49;--sidebar-accent-foreground:white;--sidebar-border:#ffffff18;--sidebar-primary:#53e39b;--spacing-sidebar:224px
+}
+[data-sidebar="sidebar"]{background:linear-gradient(165deg,#052c39,#031928);color:white}
+[data-sidebar="sidebar"] a{color:white}
+[data-sidebar="sidebar"] a[aria-current="page"]{background:#087d49;color:white;border-color:#34d583}
+[data-sidebar="footer"] button{cursor:pointer;text-align:left;padding:8px;color:white}
+.ev-brand{display:inline-flex;flex-direction:column;align-items:center;line-height:1;font-size:22px;font-style:italic;white-space:nowrap;letter-spacing:-1px}
+.ev-brand svg{width:94px}
+.ev-brand em{color:#44df8c}
+[data-sidebar="header"] a{justify-content:center}
+[data-collapsible="icon"] .ev-brand b{display:none}
+[data-collapsible="icon"] .ev-brand svg{width:32px}
+[data-collapsible="icon"] [data-sidebar="footer"] button{font-size:11px;padding:0;white-space:normal}
+.ev-user,.garage-filter,.auth-body nav{display:flex;align-items:center;gap:10px}
+.ev-user b{background:#032737;color:white;padding:6px 0;width:32px;text-align:center;border-radius:50%}
+.ev-user span{max-width:15vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-weight:600;font-size:14px}
+html:not(.dark) :is([data-slot="sidebar-inset"],#portal-content,.ev-auth){background:#f3f6fc;color:#102438}
+.workshop{--panel-radius:12px}
+.workshop :is(.panel,.service-metrics button),.history-table{box-shadow:0 4px 16px #05285209}
+.workshop .garage{background:#e3ebff;color:#07223c;min-height:260px;margin-top:18px;isolation:isolate}
+.garage:before,.auth-frame aside:before{content:"";position:absolute;inset:0;z-index:-2;background:url('/ev-road.jpg') center 65%/cover;transform:scaleX(-1)}
+.garage:before{left:36%;background-position:center 73%}
+.garage:after,.auth-frame aside:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#deebff 36%,#dbe9ffed 39%,transparent 54%)}
+.workshop .garage>div{max-width:39%}
+.workshop .garage h2{max-width:none;font-size:clamp(21px,2vw,29px);font-weight:750;line-height:1.14;margin:0 0 12px}
+.workshop .garage p{max-width:240px;font-size:15px}
+.workshop .garage a{background:#067844;color:white;border-radius:24px;padding:11px 18px;margin-top:20px}
+.garage-filter{justify-content:space-between;margin-top:16px;font-weight:600}
+.workshop .garage-filter select{max-width:55%;padding:7px 12px}
+.workshop .service-metrics button>svg{float:none;margin-bottom:8px;width:23px;height:23px;color:#1477ac}
+.workshop .service-metrics button:nth-child(3)>svg{color:#079354}
+.workshop .service-metrics button:nth-child(4)>svg{color:#bf7d06}
+.ev-auth{min-height:100svh;display:grid;place-items:center;padding:24px;background:var(--background)}
+.auth-frame{display:grid;grid-template-columns:1.15fr 1fr;width:min(100%,975px);min-height:595px;box-shadow:0 18px 60px #05244123;border-radius:18px;background:var(--card);overflow:hidden}
+.auth-frame aside{position:relative;isolation:isolate;color:white;padding:54px 38px}
+.auth-frame aside:before{background-position:64% 65%}
+.auth-frame aside:after{background:linear-gradient(170deg,#001d31 0%,#002f4ccd 34%,transparent 73%)}
+.auth-frame aside .ev-brand{align-items:flex-start;font-size:38px}
+.auth-frame aside h2{font-size:23px;line-height:1.25;margin:14px 0 22px;font-weight:650}
+.auth-frame aside p{max-width:225px;font-size:16px}
+.auth-body{padding:40px;align-self:center;min-width:0}
+.auth-body nav{margin-bottom:32px}
+.auth-body nav a{flex:1;text-align:center;border-bottom:2px solid var(--border);padding:12px;font-weight:600}
+.auth-body nav a[aria-current]{border-color:var(--primary);color:var(--primary)}
+.auth-body h1,.auth-body>p{text-align:center}
+.auth-body h1{font-weight:750;font-size:26px}
+.auth-body .panel{box-shadow:none;border:0;padding:10px 0}
+.auth-body .workshop input{padding:13px}
+.auth-body button{min-height:44px}
+.service-booking,.vehicle-grid{display:grid;gap:20px;margin:20px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.service-booking{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.service-booking>.panel,.vehicle-grid>.panel{margin:0}
+.bay-photo{background:url('/service-bay.jpg') 25% center/cover;border-radius:12px}
+.vehicle-card>img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+.ev-progress{display:flex;text-align:center;font-size:13px;line-height:1.3;margin:14px 0}
+.ev-progress li{flex:1;position:relative;isolation:isolate;padding:0 3px}
+.ev-progress li+li:before{content:"";position:absolute;right:50%;top:15px;background:var(--border);width:100%;height:3px;z-index:-1}
+.ev-progress b{display:grid;place-items:center;border-radius:100%;background:var(--secondary);margin:0 auto 10px;width:32px;height:32px}
+.ev-progress li.reached:before,.ev-progress .reached b{background:#07834f;color:white}
+.ev-progress [aria-current] b{outline:3px solid #5fa8ec}
+.history-table{overflow:auto;background:var(--card);border-radius:12px}
+.history-table table{width:100%;text-align:left}
+.history-table :is(td,th){padding:14px;border-bottom:1px solid var(--border)}
+@media(max-width:767px){
+ .auth-frame,.service-booking{grid-template-columns:minmax(0,1fr)}
+ .auth-frame aside{padding:18px 24px}
+ .auth-frame aside .ev-brand{font-size:25px}
+ .auth-frame aside h2{font-size:15px;margin:8px 0}
+ .auth-frame aside p,.ev-user span,.bay-photo{display:none}
+ .ev-auth{padding:12px}
+ .auth-body{padding:22px}
+ .workshop .garage{min-height:225px;padding:16px}
+ .workshop .garage>div{max-width:65%}
+ .garage:before{left:20%;background-position:10% center}
+ .garage:after{background:linear-gradient(90deg,#deebff 18%,#dbe9ffed 40%,transparent 93%)}
+ .workshop .garage a{font-size:12px;padding:10px}
+ .ev-progress{font-size:12px}
+}
+@media print{.history-table,.garage-filter{display:none}}
+
+.vehicle-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.vehicle-card .bar:first-of-type{justify-content:center;flex-direction:column;gap:4px}
+.vehicle-card .bar:first-of-type h2{margin:0}
+.service-booking progress{height:6px;border-radius:6px;overflow:hidden}
+
+@media(min-width:1121px){
+ .workshop .owner-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .workshop .owner-metrics button:nth-child(n+5){grid-column:span 2;display:flex;align-items:center;gap:12px;padding:12px 16px}
+ .workshop .owner-metrics button:nth-child(n+5)>svg{margin:0;flex:none}
+ .workshop .owner-metrics button:nth-child(n+5) strong{margin:0 0 0 auto;font-size:17px;gap:8px}
+}
+.auth-frame aside:before{background-position:74% 65%}
+
+.ev-account{position:relative}
+.ev-account summary{cursor:pointer;list-style:none}
+.ev-account nav{position:absolute;right:0;top:calc(100% + 12px);width:210px;max-height:70vh;overflow:auto;padding:6px;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-lg)}
+.ev-account nav :is(a,button){display:block;width:100%;text-align:left;cursor:pointer;padding:10px;border-radius:8px}
+.ev-account nav :is(a,button):hover{background:var(--secondary)}
+.auth-body nav a{font-size:14px;line-height:1.3;align-self:stretch;display:grid;place-items:center}
+@media(max-width:420px){.auth-body nav{gap:4px}.auth-body nav a{font-size:12px}}
+
+.auth-body nav a:first-child{flex:1.5}
+.auth-body nav a:last-child{flex:.7}

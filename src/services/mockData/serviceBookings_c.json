@@ -1,0 +1,19 @@
+{
+ "_meta":{
+  "bookingId_c":{"type":"Text","label":"Booking ID","required":true},
+  "vehicle_c":{"type":"Lookup","label":"Vehicle","lookup":"vehicles_c","required":true},
+  "serviceCentre_c":{"type":"Lookup","label":"Service Centre","lookup":"serviceCentres_c","required":true},
+  "serviceType_c":{"type":"Picklist","label":"Service Type","required":true,"values":"General Maintenance,Battery Inspection,Motor Inspection,Brake Servicing,Tyre Inspection,Electrical System Diagnosis,Software Inspection,Other Repair"},
+  "appointmentDate_c":{"type":"DateTime","label":"Appointment Date","required":true},
+  "issueDescription_c":{"type":"MultilineText","label":"Issue Description"},
+  "issuePhotos_c":{"type":"Files","label":"Issue Photos","supportMultipleValues":true,"supportedExtensions":["jpg","jpeg","png","webp"],"maxValue":10240},
+  "bookingStatus_c":{"type":"Picklist","label":"Booking Status","required":true,"values":"Confirmed,In Progress,Quality Check,Ready For Pickup,Completed,Cancelled"},
+  "currentStage_c":{"type":"Number","label":"Current Stage"},
+  "expectedCompletion_c":{"type":"DateTime","label":"Expected Completion"}
+ },
+ "records":[
+  {"Id":"7ab6a618-ecbf-4f0d-a3e2-abdc5cb3a371","Name":"SEV-261126-014","bookingId_c":"SEV-261126-014","vehicle_c":{"Id":"bfed7c68-795a-4975-8ad8-aafe48418bc1","Name":"Tesla Model 3"},"serviceCentre_c":{"Id":"c154fdf3-57d2-4bcf-8858-4df792d459f1","Name":"Greenline EV — Central"},"serviceType_c":"Brake Servicing","appointmentDate_c":"2026-11-26T08:30:00Z","issueDescription_c":"Light vibration under braking at motorway speeds.","issuePhotos_c":[],"bookingStatus_c":"In Progress","currentStage_c":5,"expectedCompletion_c":"2026-11-26T16:30:00Z","Owner":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"CreatedOn":"2026-11-24T10:00:00Z","CreatedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"ModifiedOn":"2026-11-26T12:15:00Z","ModifiedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"}},
+  {"Id":"ad5b9a32-4ae0-4e6d-a313-c3f69c5b8892","Name":"SEV-261202-007","bookingId_c":"SEV-261202-007","vehicle_c":{"Id":"f0c88cea-f0cb-43ad-a053-daef6194a212","Name":"Hyundai IONIQ 5"},"serviceCentre_c":{"Id":"ed2e2b95-f9a1-41cd-bb45-6b81e263d574","Name":"Voltworks — Riverside"},"serviceType_c":"Battery Inspection","appointmentDate_c":"2026-12-02T09:00:00Z","issueDescription_c":"Annual battery inspection before warranty review.","issuePhotos_c":[],"bookingStatus_c":"Confirmed","currentStage_c":1,"expectedCompletion_c":"2026-12-02T12:00:00Z","Owner":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"CreatedOn":"2026-11-25T16:00:00Z","CreatedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"ModifiedOn":"2026-11-25T16:00:00Z","ModifiedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"}},
+  {"Id":"da315f7c-34ed-40a6-b3d5-af265d92de43","Name":"SEV-261103-021","bookingId_c":"SEV-261103-021","vehicle_c":{"Id":"bfed7c68-795a-4975-8ad8-aafe48418bc1","Name":"Tesla Model 3"},"serviceCentre_c":{"Id":"c154fdf3-57d2-4bcf-8858-4df792d459f1","Name":"Greenline EV — Central"},"serviceType_c":"General Maintenance","appointmentDate_c":"2026-11-03T09:00:00Z","issueDescription_c":"Routine service and cabin filter replacement.","issuePhotos_c":[],"bookingStatus_c":"Completed","currentStage_c":9,"expectedCompletion_c":"2026-11-03T14:00:00Z","Owner":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"CreatedOn":"2026-10-29T11:00:00Z","CreatedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"ModifiedOn":"2026-11-03T14:15:00Z","ModifiedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"}}
+ ]
+}

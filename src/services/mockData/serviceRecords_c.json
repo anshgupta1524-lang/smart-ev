@@ -1,0 +1,28 @@
+{
+ "_meta":{
+  "booking_c":{"type":"Lookup","label":"Booking","lookup":"serviceBookings_c"},
+  "vehicle_c":{"type":"Lookup","label":"Vehicle","lookup":"vehicles_c","required":true},
+  "serviceCentre_c":{"type":"Lookup","label":"Service Centre","lookup":"serviceCentres_c","required":true},
+  "serviceDate_c":{"type":"Date","label":"Service Date","required":true},
+  "maintenanceCategory_c":{"type":"Picklist","label":"Maintenance Category","required":true,"values":"General Maintenance,Battery,Motor,Brakes,Tyres,Electrical,Software,Other"},
+  "odometerAtService_c":{"type":"Number","label":"Odometer At Service"},
+  "workPerformed_c":{"type":"MultilineText","label":"Work Performed"},
+  "componentsReplaced_c":{"type":"MultilineText","label":"Components Replaced"},
+  "technicianRemarks_c":{"type":"MultilineText","label":"Technician Remarks"},
+  "totalCost_c":{"type":"Decimal","label":"Total Cost","precision":2},
+  "batteryCondition_c":{"type":"Picklist","label":"Battery Condition","values":"Good,Attention Required,Maintenance Required,Not Inspected"},
+  "motorCondition_c":{"type":"Picklist","label":"Motor Condition","values":"Good,Attention Required,Maintenance Required,Not Inspected"},
+  "chargingSystemCondition_c":{"type":"Picklist","label":"Charging System Condition","values":"Good,Attention Required,Maintenance Required,Not Inspected"},
+  "brakeCondition_c":{"type":"Picklist","label":"Brake Condition","values":"Good,Attention Required,Maintenance Required,Not Inspected"},
+  "tyreCondition_c":{"type":"Picklist","label":"Tyre Condition","values":"Good,Attention Required,Maintenance Required,Not Inspected"},
+  "coolingSystemCondition_c":{"type":"Picklist","label":"Cooling System Condition","values":"Good,Attention Required,Maintenance Required,Not Inspected"},
+  "suspensionCondition_c":{"type":"Picklist","label":"Suspension Condition","values":"Good,Attention Required,Maintenance Required,Not Inspected"},
+  "electricalCondition_c":{"type":"Picklist","label":"Electrical Condition","values":"Good,Attention Required,Maintenance Required,Not Inspected"},
+  "softwareCondition_c":{"type":"Picklist","label":"Software Condition","values":"Good,Attention Required,Maintenance Required,Not Inspected"}
+ },
+ "records":[
+  {"Id":"9c6d5975-2bd9-436f-851b-cab77dd64811","Name":"November general maintenance","booking_c":{"Id":"da315f7c-34ed-40a6-b3d5-af265d92de43","Name":"SEV-261103-021"},"vehicle_c":{"Id":"bfed7c68-795a-4975-8ad8-aafe48418bc1","Name":"Tesla Model 3"},"serviceCentre_c":{"Id":"c154fdf3-57d2-4bcf-8858-4df792d459f1","Name":"Greenline EV — Central"},"serviceDate_c":"2026-11-03","maintenanceCategory_c":"General Maintenance","odometerAtService_c":27620,"workPerformed_c":"Cabin filter replaced. Brake fluid tested. Software updated.","componentsReplaced_c":"Cabin air filter","technicianRemarks_c":"Monitor front brakes if vibration develops.","totalCost_c":248,"batteryCondition_c":"Good","motorCondition_c":"Good","chargingSystemCondition_c":"Good","brakeCondition_c":"Attention Required","tyreCondition_c":"Good","coolingSystemCondition_c":"Good","suspensionCondition_c":"Good","electricalCondition_c":"Good","softwareCondition_c":"Good","CreatedOn":"2026-11-03T14:15:00Z","CreatedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"ModifiedOn":"2026-11-03T14:15:00Z","ModifiedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"}},
+  {"Id":"13d8e44b-2ccf-4d98-93d0-bde5a89f8c22","Name":"October tyre inspection","booking_c":null,"vehicle_c":{"Id":"1aba0830-10e9-490b-83e5-ac72b1aa1e03","Name":"Nissan LEAF"},"serviceCentre_c":{"Id":"ed2e2b95-f9a1-41cd-bb45-6b81e263d574","Name":"Voltworks — Riverside"},"serviceDate_c":"2026-10-08","maintenanceCategory_c":"Tyres","odometerAtService_c":56720,"workPerformed_c":"Tyre pressures corrected; tread depths measured.","componentsReplaced_c":"None","technicianRemarks_c":"Rotate tyres at the next visit.","totalCost_c":96,"batteryCondition_c":"Not Inspected","motorCondition_c":"Not Inspected","chargingSystemCondition_c":"Not Inspected","brakeCondition_c":"Good","tyreCondition_c":"Attention Required","coolingSystemCondition_c":"Not Inspected","suspensionCondition_c":"Good","electricalCondition_c":"Not Inspected","softwareCondition_c":"Not Inspected","CreatedOn":"2026-10-08T15:00:00Z","CreatedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"ModifiedOn":"2026-10-08T15:00:00Z","ModifiedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"}},
+  {"Id":"d430aecf-f68c-466f-a17b-83ed7b892c33","Name":"September battery inspection","booking_c":null,"vehicle_c":{"Id":"f0c88cea-f0cb-43ad-a053-daef6194a212","Name":"Hyundai IONIQ 5"},"serviceCentre_c":{"Id":"c154fdf3-57d2-4bcf-8858-4df792d459f1","Name":"Greenline EV — Central"},"serviceDate_c":"2026-09-14","maintenanceCategory_c":"Battery","odometerAtService_c":44110,"workPerformed_c":"Battery diagnostic scan and charging port inspection.","componentsReplaced_c":"None","technicianRemarks_c":"No diagnostic faults found. Keep annual inspection appointment.","totalCost_c":180,"batteryCondition_c":"Good","motorCondition_c":"Not Inspected","chargingSystemCondition_c":"Good","brakeCondition_c":"Not Inspected","tyreCondition_c":"Not Inspected","coolingSystemCondition_c":"Good","suspensionCondition_c":"Not Inspected","electricalCondition_c":"Good","softwareCondition_c":"Good","CreatedOn":"2026-09-14T12:00:00Z","CreatedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"ModifiedOn":"2026-09-14T12:00:00Z","ModifiedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"}}
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "_meta": {
+    "Name":{"type":"Text","label":"Full Name","required":true},
+    "Email":{"type":"Email","label":"Email Address","required":true},
+    "FirstName":{"type":"Text","label":"First Name","required":true},
+    "LastName":{"type":"Text","label":"Last Name","required":true},
+    "password":{"type":"Text","label":"Password","required":true},
+    "AvatarUrl":{"type":"Text","label":"Avatar Url"},
+    "preferredTheme_c":{"type":"Picklist","label":"Preferred Theme","values":"Light,Dark,System"},
+    "defaultVehicleId_c":{"type":"Text","label":"Default Vehicle"},
+    "notifyBookingConfirmed_c":{"type":"Boolean","label":"Notify on Booking Confirmed"},
+    "notifyServiceUpdate_c":{"type":"Boolean","label":"Notify on Service Update"},
+    "notifyMaintenanceDue_c":{"type":"Boolean","label":"Notify on Maintenance Due"},
+    "notifyReadyForPickup_c":{"type":"Boolean","label":"Notify on Ready For Pickup"}
+  },
+  "records":[{
+    "Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90",
+    "userId":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90",
+    "companyId":"5c1d8e46-3b9a-4f27-8d64-0a2e7b91c5d3",
+    "Name":"Alex Morgan","FirstName":"Alex","LastName":"Morgan",
+    "Email":"admin@demo.app","password":"demo1234","AvatarUrl":null,"IsOwner":true,
+    "preferredTheme_c":"System",
+    "defaultVehicleId_c":"bfed7c68-795a-4975-8ad8-aafe48418bc1",
+    "notifyBookingConfirmed_c":true,"notifyServiceUpdate_c":true,
+    "notifyMaintenanceDue_c":true,"notifyReadyForPickup_c":true,
+    "accounts":[{"userId":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","companyId":"5c1d8e46-3b9a-4f27-8d64-0a2e7b91c5d3","companyName":"SmartEV Demo","companyUserId":1,"isOwner":true,"profile":{"id":1,"name":"Owner_c"},"companyOwner":{"name":"Alex Morgan","avatarUrl":null,"email":"admin@demo.app"}}]
+  }]
+}

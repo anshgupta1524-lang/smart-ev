@@ -1,0 +1,12 @@
+import { Link } from 'react-router-dom';
+import { useProfile } from '@/hooks/useProfile';
+import { getProfileMeta } from '@/services/userPermissions';
+import ThemeToggle from '@/components/ThemeToggle';
+import AppIcon from '@/components/AppIcon';
+import { Button } from '@/components/ui/button';
+import { DropdownMenu,DropdownMenuTrigger,DropdownMenuContent,DropdownMenuLabel,DropdownMenuSeparator,DropdownMenuItem } from '@/components/ui/dropdown-menu';
+export default function UserMenu({user,initials,displayName,logout}) {
+  const {profile}=useProfile();
+  const meta=getProfileMeta(profile);
+  return <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" className="h-10 gap-2 rounded-lg px-2 hover:bg-accent focus-visible:ring-2"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-xs font-bold text-secondary-foreground">{user?.AvatarUrl || user?.avatarUrl ? <img className="h-full w-full rounded-full object-cover" src={user.AvatarUrl || user.avatarUrl} alt={displayName}/> : initials}</span><span className="hidden text-xs font-semibold sm:block">{displayName}</span><AppIcon name="ChevronDown" className="h-3 w-3 text-muted-foreground"/></Button></DropdownMenuTrigger><DropdownMenuContent align="end" className="w-64 rounded-lg border-border bg-popover p-2 shadow-[var(--shadow-md)]"><DropdownMenuLabel><p className="text-sm">{displayName}</p><p className="mt-1 text-xs font-normal text-muted-foreground">{user?.Email || user?.emailAddress || user?.email}</p><p className="mt-1 text-[10px] font-medium text-primary">{meta?.label}</p></DropdownMenuLabel><DropdownMenuSeparator/><DropdownMenuLabel className="text-xs text-muted-foreground">Theme</DropdownMenuLabel><div className="px-2 pb-2"><ThemeToggle className="w-full justify-between"/></div><DropdownMenuSeparator/><DropdownMenuItem asChild><Link to="/settings" className="min-h-10 gap-2"><AppIcon name="Settings" className="h-4 w-4"/>Settings</Link></DropdownMenuItem><DropdownMenuItem asChild><Link to="/change-password" className="min-h-10 gap-2"><AppIcon name="LockKeyhole" className="h-4 w-4"/>Change password</Link></DropdownMenuItem><DropdownMenuItem asChild><Link to="/support" className="min-h-10 gap-2"><AppIcon name="CircleHelp" className="h-4 w-4"/>Help & Support</Link></DropdownMenuItem><DropdownMenuSeparator/><DropdownMenuItem onClick={logout} className="min-h-10 gap-2 text-destructive"><AppIcon name="LogOut" className="h-4 w-4"/>Sign out</DropdownMenuItem></DropdownMenuContent></DropdownMenu>;
+}

@@ -1,0 +1,10 @@
+.env
+.env.*
+backups/
+*.dump
+*.zip
+supabase/
+tests/
+scripts/
+*.md
+

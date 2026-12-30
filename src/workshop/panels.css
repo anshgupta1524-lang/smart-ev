@@ -1,0 +1,90 @@
+.customer-board,.report-charts,.overview-pair,.request-board,.vehicle-manager,.admin-stats,.board-extras,.board-tools,.board-stats,.appointment,.track-facts{display:grid;gap:15px;min-width:0}
+.customer-board{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);grid-template-rows:auto auto auto;margin-top:18px}
+.board-hero,.board-tools section,.board-stats button,.board-extras>*,.chart-card,.admin-stats a{border:1px solid #ccd6df;border-radius:10px;background:white;min-width:0}
+.board-hero{position:relative;overflow:hidden;grid-row:1/3;isolation:isolate;background:#dcf0ff;display:flex;align-items:center;padding:26px;min-height:280px}
+.board-hero .board-photo{position:absolute;inset:0 0 0 auto;width:64%;z-index:-2}
+.board-hero:after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,#d8ecff 15%,#deefff 36%,#e1f0ffcc 43%,transparent 65%);z-index:-1}
+.board-hero>div{max-width:55%}
+.workshop .board-hero h2{font-size:clamp(24px,2.1vw,34px);font-weight:800;line-height:1.1;letter-spacing:-.03em}
+.board-hero p{margin:12px 0 22px;max-width:210px}
+.board-hero a,.board-tools h3,.car-buttons,.board-stats span,.board-actions,.track-facts span{display:flex;gap:8px;align-items:center}
+.board-hero a{width:fit-content}
+.board-stats,.board-tools,.board-extras{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.workshop .board-stats button,.workshop .board-extras>*{background:white;border:1px solid var(--border);color:#091521;display:flex;align-items:flex-start;flex-direction:column;text-align:left;padding:16px;gap:7px;line-height:1.25}
+.board-stats b{font-size:24px;line-height:1.25}
+.board-stats svg,.board-tools svg,.vehicle-add svg,.admin-stats svg:not(.board-photo){color:#007916;flex:none}
+.board-tools{grid-row:3}
+.board-tools section{padding:13px;display:grid;gap:12px;align-content:start;font-size:13px}
+.board-tools h3,.chart-card h3,.board-extras h3{font-weight:700;font-size:15px}
+.board-tools select{width:100%}
+.spending{grid-area:2/2/4/3;position:relative}
+.spending select{position:absolute;right:10px;top:6px}
+.chart-card{padding:18px;display:flex;flex-direction:column;justify-content:space-between;height:100%;gap:10px}
+.chart-card>svg{width:100%;max-height:255px}
+.chart-card text{font-size:10px;fill:#192733}
+.board-extras{margin-top:16px}
+.workshop :is(.board-stats,.board-extras) button:hover{border-color:green;background:#f6fff6}
+.workshop .vehicle-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));align-items:start}
+.vehicle-card .board-photo,.vehicle-card>img{height:155px}
+.workshop .vehicle-card .bar:first-of-type{flex-direction:row;align-items:center;justify-content:space-between}
+.vehicle-card .bar:first-of-type span{order:3;width:100%}
+.car-facts{display:flex;gap:10px;justify-content:space-between;font-size:13px;font-weight:700}
+.car-facts small{display:block;font-size:12px;font-weight:400}
+.car-buttons>*{flex:1;text-align:center;white-space:nowrap}
+.workshop .car-buttons .quiet{border-color:#038231;color:#007018}
+.workshop .vehicle-add{border:2px dashed #a6b0bb;min-height:385px;text-align:center;align-content:center;justify-items:center;gap:20px}
+.workshop .vehicle-add h2{margin:0}
+.vehicle-add p{max-width:190px}
+.vehicle-add button{width:90%}
+.workshop .vehicle-editor{grid-template-columns:minmax(0,1fr) 32%;max-width:none;align-items:start}
+.vehicle-editor .board-photo{grid-column:2;grid-row:1/4;max-height:420px}
+.vehicle-editor details{grid-column:1}
+.vehicle-editor .pair{gap:14px}
+.workshop .service-booking{display:block}
+.stepper{display:flex;align-items:center;justify-content:space-between;list-style:none;gap:15px;font-weight:600;padding:14px 0 24px;border-bottom:1px solid var(--border)}
+.stepper li{display:flex;align-items:center;gap:10px}
+.stepper b{display:grid;place-items:center;border-radius:50%;width:36px;height:36px;background:#dee2e7;color:#112}
+.stepper .done{color:#007521}
+.stepper .done b{background:#007414;color:white}
+.appointment{grid-template-columns:1fr 1fr;padding:16px}
+.appointment>div{display:grid;align-content:start;gap:18px}
+.appointment>div+div{border-left:1px solid var(--border);padding-left:26px}
+.service-booking form>.bar:last-child{justify-content:flex-end;border-top:1px solid var(--border);padding:20px 0 0}
+.service-booking form>.bar:last-child>*{min-width:125px;text-align:center}
+.track-facts{grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--border);padding:15px 0}
+.track-facts span{flex-direction:column;align-items:start}
+.workshop .ev-progress{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:22px}
+.ev-progress li:nth-child(7):before{display:none}
+.ev-progress li[aria-current]{background:#e2f7df;border-radius:9px}
+.ev-progress [aria-current] b{outline:3px solid #a5e5a9}
+.ev-progress li.reached:before,.ev-progress .reached b{background:#00761a}
+.board-actions{justify-content:flex-end;margin:12px 0 18px}
+.admin-stats{grid-template-columns:minmax(0,3fr) minmax(0,1fr);margin-bottom:18px}
+.admin-stats>div{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}
+.workshop .admin-stats a{grid-column:span 3;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;align-content:center;padding:14px;color:#07140e;text-decoration:none}
+.admin-stats a:nth-child(n+5){grid-column:span 4}
+.admin-stats a:hover{border-color:#0a8420}
+.admin-stats a svg{grid-row:span 2;align-self:center;width:28px;height:28px}
+.admin-stats b{font-size:21px;line-height:1.1}
+.admin-stats small{font-size:13px}
+.admin-stats .board-photo{max-height:235px}
+.report-charts,.overview-pair,.request-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+.report-charts{margin:18px 0}
+.overview-pair{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.overview-pair .panel,.request-board .panel{margin:0}
+.vehicle-manager{grid-template-columns:minmax(0,4fr) 1fr}
+.vehicle-manager .board-photo{max-height:335px}
+.record-count{margin:12px 0;color:#4b5662}
+.workshop .table-link{background:none;color:green;padding:0;border:none;text-align:left}
+.editor-area{margin:20px 0}
+.request-board{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);margin-top:16px}
+.request-board .ev-progress{grid-template-columns:repeat(3,minmax(0,1fr))}
+.request-board .ev-progress li:nth-child(3n+1):before{display:none}
+.request-board>div,.vehicle-manager>div,.editor-area,.history-table,.appointment>div{min-width:0;max-width:100%}
+.request-board .panel{grid-template-columns:minmax(0,1fr)}
+.request-board input,.request-board select{max-width:100%}
+@media(max-width:1180px){.customer-board,.overview-pair,.request-board{grid-template-columns:minmax(0,1fr)}.board-hero,.spending,.board-tools{grid-area:auto}.admin-stats{grid-template-columns:minmax(0,1fr)}.admin-stats .board-photo{display:none}.stepper{flex-wrap:wrap}.board-hero .board-photo{width:56%}.board-hero:after{background:linear-gradient(90deg,#deefff 44%,transparent 70%)}}
+@media(max-width:950px){.report-charts,.vehicle-manager,.workshop .vehicle-editor{grid-template-columns:minmax(0,1fr)}.vehicle-manager .board-photo,.vehicle-editor .board-photo{display:none}.workshop .admin-stats a{grid-column:span 6}.workshop .ev-progress{grid-template-columns:repeat(3,minmax(0,1fr))}.ev-progress li:nth-child(3n+1):before{display:none}}
+@media(max-width:650px){.board-tools,.board-extras,.appointment{grid-template-columns:1fr}.board-hero{padding:17px;min-height:230px}.board-hero>div{max-width:70%}.board-hero p{font-size:13px}.board-hero .board-photo{width:63%}.workshop .board-stats button{padding:10px 7px;font-size:12px}.board-stats b{font-size:17px}.board-stats .pill{white-space:normal;padding:4px}.appointment>div+div{padding:0;border:0}.appointment{padding:0}.stepper{display:grid;grid-template-columns:1fr 1fr;font-size:12px;gap:9px}.stepper b{width:25px;height:25px;flex:none}.track-facts{grid-template-columns:1fr 1fr}.workshop .admin-stats a{padding:8px;gap:4px}.admin-stats b{font-size:16px}.admin-stats a svg{width:20px}.workshop .page-intro{font-size:13px}.car-buttons{flex-wrap:wrap}.vehicle-editor .pair{grid-template-columns:minmax(0,1fr)}}
+
+.workshop .service-booking form.panel{max-width:none;width:100%}.workshop .vehicle-editor.panel{width:100%}.vehicle-card .board-photo{height:auto;aspect-ratio:2.45}

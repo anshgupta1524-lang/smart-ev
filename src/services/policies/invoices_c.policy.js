@@ -1,0 +1,7 @@
+export const select = (record, user, storeAccessor) => {
+  if (!user) return false;
+  return user.profile === 'Owner_c' && storeAccessor.getAll('vehicles_c').some(v => String(v.Id) === String(record.vehicle_c?.Id ?? record.vehicle_c) && String(v.Owner?.Id ?? v.Owner) === String(user.Id));
+};
+export const insert = (record, user) => { if (!user) return false; return false; };
+export const update = (record, user) => { if (!user) return false; return false; };
+export const remove = (record, user) => { if (!user) return false; return false; };

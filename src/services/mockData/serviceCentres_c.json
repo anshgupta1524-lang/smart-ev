@@ -1,0 +1,17 @@
+{
+ "_meta":{
+  "centreName_c":{"type":"Text","label":"Centre Name","required":true},
+  "address_c":{"type":"Text","label":"Address","required":true},
+  "city_c":{"type":"Text","label":"City","required":true},
+  "phone_c":{"type":"Text","label":"Phone"},
+  "email_c":{"type":"Email","label":"Email"},
+  "openingHours_c":{"type":"Text","label":"Opening Hours"},
+  "rating_c":{"type":"Decimal","label":"Rating","precision":1},
+  "availableSlots_c":{"type":"Number","label":"Available Slots"}
+ },
+ "records":[
+  {"Id":"c154fdf3-57d2-4bcf-8858-4df792d459f1","Name":"Greenline EV — Central","centreName_c":"Greenline EV — Central","address_c":"42 Park Lane","city_c":"London","phone_c":"+44 20 7946 0210","email_c":"central@example.com","openingHours_c":"Mon–Sat, 08:00–18:00","rating_c":4.9,"availableSlots_c":6,"CreatedOn":"2026-09-01T08:00:00Z","CreatedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"ModifiedOn":"2026-11-26T08:00:00Z","ModifiedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"}},
+  {"Id":"ed2e2b95-f9a1-41cd-bb45-6b81e263d574","Name":"Voltworks — Riverside","centreName_c":"Voltworks — Riverside","address_c":"18 River Street","city_c":"London","phone_c":"+44 20 7946 0230","email_c":"riverside@example.com","openingHours_c":"Mon–Fri, 09:00–17:00","rating_c":4.7,"availableSlots_c":3,"CreatedOn":"2026-09-05T08:00:00Z","CreatedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"ModifiedOn":"2026-11-26T08:00:00Z","ModifiedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"}},
+  {"Id":"3fa6a584-58ef-4b65-aecf-c1e9e697d931","Name":"E-Motion — West","centreName_c":"E-Motion — West","address_c":"7 Station Road","city_c":"Reading","phone_c":"+44 118 496 0130","email_c":"west@example.com","openingHours_c":"Mon–Sat, 08:30–17:30","rating_c":4.8,"availableSlots_c":0,"CreatedOn":"2026-10-01T08:00:00Z","CreatedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"ModifiedOn":"2026-11-25T08:00:00Z","ModifiedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"}}
+ ]
+}

@@ -1,0 +1,21 @@
+import {createClient} from 'npm:@supabase/supabase-js@2';
+const origin=Deno.env.get('PORTAL_ORIGIN');
+Deno.serve(async req=>{
+ const headers={'Access-Control-Allow-Origin':origin||'null','Access-Control-Allow-Headers':'authorization, apikey, content-type, x-client-info','Access-Control-Allow-Methods':'POST, OPTIONS'};
+ const respond=(status:number,message:string)=>Response.json({message},{status,headers});
+ if(!origin||req.headers.get('origin')!==origin)return respond(403,'Origin denied');
+ if(req.method==='OPTIONS')return new Response(null,{headers});
+ if(req.method!=='POST')return respond(405,'POST required');
+ const db=createClient(Deno.env.get('SUPABASE_URL')!,Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,{auth:{persistSession:false,autoRefreshToken:false}});
+ const token=req.headers.get('authorization')?.match(/^Bearer (.+)$/i)?.[1];
+ if(!token)return respond(401,'Sign in required');
+ const {data:{user}}=await db.auth.getUser(token);
+ if(!user)return respond(401,'Sign in required');
+ const {data:profile}=await db.from('profiles').select('role,active').eq('id',user.id).single();
+ if(!profile?.active||profile.role!=='admin')return respond(403,'Admin required');
+ const input=await req.json().catch(()=>null);
+ const name=String(input?.name||'').trim(),email=String(input?.email||'').trim(),phone=String(input?.phone||'').trim();
+ if(!name||name.length>100||!email||email.length>254||!/^\+?[0-9]{7,15}$/.test(phone))return respond(400,'Check customer details');
+ const {error}=await db.auth.admin.inviteUserByEmail(email,{data:{full_name:name,phone},redirectTo:origin+'/reset-password'});
+ return error?respond(400,error.message):respond(200,'Invitation sent');
+});

@@ -1,0 +1,14 @@
+{
+ "_meta":{
+  "notificationType_c":{"type":"Picklist","label":"Notification Type","required":true,"values":"Booking Confirmed,Appointment Reminder,Service Update,Inspection Complete,Billing Update,Ready For Pickup,Maintenance Due,Warranty Expiry"},
+  "message_c":{"type":"MultilineText","label":"Message","required":true},
+  "isRead_c":{"type":"Boolean","label":"Is Read","required":true},
+  "relatedBooking_c":{"type":"Lookup","label":"Related Booking","lookup":"serviceBookings_c"},
+  "notifiedAt_c":{"type":"DateTime","label":"Notified At","required":true}
+ },
+ "records":[
+  {"Id":"4a211f91-d3db-473c-932e-0968abd33811","Name":"Your brake repair is underway","notificationType_c":"Service Update","message_c":"Greenline Central has fitted the replacement discs and pads. Quality check is next.","isRead_c":false,"relatedBooking_c":{"Id":"7ab6a618-ecbf-4f0d-a3e2-abdc5cb3a371","Name":"SEV-261126-014"},"notifiedAt_c":"2026-11-26T12:15:00Z","Owner":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"CreatedOn":"2026-11-26T12:15:00Z","CreatedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"ModifiedOn":"2026-11-26T12:15:00Z","ModifiedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"}},
+  {"Id":"d5991ba5-c5a5-4e7d-9df9-b27511ec1822","Name":"Battery inspection next week","notificationType_c":"Maintenance Due","message_c":"Your IONIQ 5 battery inspection is scheduled for 2 December. Bring your warranty booklet.","isRead_c":false,"relatedBooking_c":{"Id":"ad5b9a32-4ae0-4e6d-a313-c3f69c5b8892","Name":"SEV-261202-007"},"notifiedAt_c":"2026-11-26T08:00:00Z","Owner":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"CreatedOn":"2026-11-26T08:00:00Z","CreatedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"ModifiedOn":"2026-11-26T08:00:00Z","ModifiedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"}},
+  {"Id":"d49d8917-76e5-43ab-b839-d421853f3033","Name":"November invoice available","notificationType_c":"Billing Update","message_c":"Your general maintenance invoice is available in Bills & Invoices. Payment has been recorded.","isRead_c":true,"relatedBooking_c":{"Id":"da315f7c-34ed-40a6-b3d5-af265d92de43","Name":"SEV-261103-021"},"notifiedAt_c":"2026-11-03T15:00:00Z","Owner":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"CreatedOn":"2026-11-03T15:00:00Z","CreatedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"ModifiedOn":"2026-11-04T09:00:00Z","ModifiedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"}}
+ ]
+}

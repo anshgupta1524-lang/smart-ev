@@ -1,0 +1,16 @@
+{
+ "_meta":{
+  "vehicle_c":{"type":"Lookup","label":"Vehicle","lookup":"vehicles_c","required":true},
+  "scheduleType_c":{"type":"Picklist","label":"Schedule Type","required":true,"values":"General Service,Battery Inspection,Brake Service,Tyre Rotation,Warranty Expiry,Software Update,Coolant Check,Suspension Check"},
+  "scheduledDate_c":{"type":"Date","label":"Scheduled Date","required":true},
+  "reminderDate_c":{"type":"Date","label":"Reminder Date"},
+  "isOverdue_c":{"type":"Boolean","label":"Is Overdue"},
+  "isCompleted_c":{"type":"Boolean","label":"Is Completed"},
+  "notes_c":{"type":"MultilineText","label":"Notes"}
+ },
+ "records":[
+  {"Id":"a979e63b-1949-4d8a-9afc-bebf2aab5011","Name":"Front brake service","vehicle_c":{"Id":"bfed7c68-795a-4975-8ad8-aafe48418bc1","Name":"Tesla Model 3"},"scheduleType_c":"Brake Service","scheduledDate_c":"2026-11-26","reminderDate_c":"2026-11-25","isOverdue_c":false,"isCompleted_c":false,"notes_c":"Booked at Greenline Central. Follow the repair in Service Tracking.","CreatedOn":"2026-11-24T10:00:00Z","CreatedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"ModifiedOn":"2026-11-26T08:35:00Z","ModifiedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"}},
+  {"Id":"4154dd23-30c9-49f0-8059-8bfca8f8c022","Name":"Annual battery inspection","vehicle_c":{"Id":"f0c88cea-f0cb-43ad-a053-daef6194a212","Name":"Hyundai IONIQ 5"},"scheduleType_c":"Battery Inspection","scheduledDate_c":"2026-12-02","reminderDate_c":"2026-11-26","isOverdue_c":false,"isCompleted_c":false,"notes_c":"Bring the warranty booklet for the annual battery review.","CreatedOn":"2026-11-20T10:00:00Z","CreatedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"ModifiedOn":"2026-11-25T16:00:00Z","ModifiedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"}},
+  {"Id":"922d6b34-79db-41e1-82ef-cbd193d04033","Name":"Tyre rotation overdue","vehicle_c":{"Id":"1aba0830-10e9-490b-83e5-ac72b1aa1e03","Name":"Nissan LEAF"},"scheduleType_c":"Tyre Rotation","scheduledDate_c":"2026-11-19","reminderDate_c":"2026-11-12","isOverdue_c":true,"isCompleted_c":false,"notes_c":"Rotation recommended at the previous service. Book an appointment.","CreatedOn":"2026-10-08T10:00:00Z","CreatedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"},"ModifiedOn":"2026-11-20T09:00:00Z","ModifiedBy":{"Id":"a41c9d27-5e8f-4b06-9c3a-d7f218e64b90","Name":"Alex Morgan"}}
+ ]
+}

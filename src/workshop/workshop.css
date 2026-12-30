@@ -1,0 +1,95 @@
+.workshop{--panel-radius:calc(var(--radius) * 2);margin:auto;color:var(--foreground);overflow-wrap:anywhere;font-size:14px}
+.workshop :is(header,.bar){display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.workshop header{padding:22px 0;border-bottom:1px solid #dae4dc;margin-bottom:28px}
+.workshop header strong{font-size:20px;margin-right:auto}
+.workshop h1{font-size:clamp(24px,4vw,32px);letter-spacing:-.04em;font-weight:700;margin-right:auto}
+.workshop h2{font-size:18px;font-weight:650;margin-right:auto}
+.workshop .panel{background:var(--card);border:1px solid var(--border);border-radius:var(--panel-radius);padding:22px;display:grid;gap:14px;align-content:start;margin:14px 0;min-width:0}
+.workshop .forms,.workshop .pair{display:grid;grid-template-columns:2fr 3fr;gap:16px}
+.workshop .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.workshop .forms{margin:14px 0 24px}
+.workshop label{font-weight:550;font-size:13px;min-width:0}
+.workshop :where(input:not([type=checkbox]),select,button){padding:10px 13px;border:1px solid var(--input);border-radius:var(--radius);min-width:0;background:var(--card);font-size:14px}
+.workshop label :is(input:not([type=checkbox]),select){display:block;width:100%;margin-top:5px}
+.workshop button{color:var(--primary-foreground);background:var(--primary);border-color:var(--primary);font-weight:600;cursor:pointer}
+.workshop button.quiet{color:var(--secondary-foreground);background:var(--secondary);border-color:var(--border);justify-self:start}
+.workshop button:hover{filter:brightness(.94)}
+.workshop button:disabled{opacity:.5}
+.workshop summary,.workshop a{cursor:pointer;color:var(--primary);text-decoration:underline}
+.workshop .login{max-width:420px;margin:8vh auto}
+.workshop [role]{padding:12px 0;color:var(--primary)}
+.workshop [role=alert]{color:var(--destructive)}
+@media(max-width:720px){.workshop .forms,.workshop .pair{grid-template-columns:minmax(0,1fr);gap:0}.workshop .pair{gap:12px}.workshop .panel{padding:16px}.workshop fieldset{min-width:0}}
+@media print{.workshop :is(header,fieldset> :not(.printing),button,details,[role]){display:none!important}.workshop .printing:before{content:"SmartEV / Service invoice";font-size:24px;font-weight:bold}}
+.workshop .service-metrics,.workshop .fleet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.workshop .service-metrics button{background:var(--card);text-align:left;border-color:var(--border);color:var(--muted-foreground);padding:16px;border-radius:var(--panel-radius)}
+.workshop .service-metrics strong{display:block;color:var(--foreground);font-size:24px;overflow-wrap:anywhere}
+.workshop .bar :is(select,input){max-width:100%}
+.workshop .bar input[type=search]{width:min(100%,260px)}
+@media(max-width:560px){.workshop .service-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.workshop .service-metrics strong{font-size:19px}.workshop .service-tabs button{padding:8px}}
+
+.workshop fieldset{min-width:0}
+.workshop .primary-link{background:var(--primary);color:var(--primary-foreground);padding:11px 16px;border-radius:var(--radius);font-weight:600;text-decoration:none}
+.workshop .service-metrics{margin:24px 0}
+.workshop .panel{box-shadow:var(--shadow-xs)}
+.workshop form.panel{max-width:720px}
+.dark .workshop{color-scheme:dark}
+@media print{[data-slot=sidebar], [data-sidebar], header, nav, .workshop>p, .workshop>a{display:none!important}}
+
+@media print{
+ @page{margin:16mm}
+ .workshop .printing{display:block!important;overflow:visible!important;break-inside:auto;border:none;box-shadow:none;line-height:1.65;background:white;color:black}
+ .workshop .printing .bar{break-inside:avoid;border-bottom:1px solid #ddd;padding:5px 0}
+ .workshop .printing progress,.workshop .printing form{display:none}
+}
+.workshop h1,.workshop h2,.workshop strong{font-family:var(--font-heading)}
+.workshop .garage{display:flex;position:relative;align-items:center;justify-content:space-between;overflow:hidden;isolation:isolate;background:linear-gradient(110deg,#062e27,#125943);color:#effff5;border-radius:var(--panel-radius);padding:24px 30px;margin-top:22px}
+.garage:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(circle at 76% 150%,transparent 0 26px,#cff8e313 27px 28px)}
+.workshop .garage h2{font-size:clamp(18px,1.6vw,22px);font-weight:600;letter-spacing:-.02em;margin:6px 0 15px}
+.garage>div{min-width:0;flex:1}
+.garage span{color:#a6efbd}
+.workshop .garage select{background:#ffffff12;color:white;border-color:#ffffff55;max-width:100%}
+.garage option{background:var(--card);color:var(--foreground)}
+.workshop .garage a{display:inline-flex;vertical-align:middle;align-items:center;gap:4px;color:#effff5;font-weight:600;text-decoration:none;padding:10px 14px}
+.ev-illustration{width:min(42%,376px);flex:none}
+.workshop .service-metrics{margin:16px 0}
+.workshop .service-metrics button{position:relative;transition:box-shadow .2s,border-color .2s;line-height:1.5}
+.workshop .service-metrics button:hover{border-color:var(--primary);box-shadow:var(--shadow-md)}
+.workshop .service-metrics button>svg{float:right;color:var(--primary)}
+.workshop .service-metrics strong svg{flex:none;color:var(--primary)}
+.workshop .service-metrics strong{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:9px;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.owner-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:18px}
+.workshop .owner-summary .panel{margin:0;align-content:start;gap:12px}
+.owner-summary h2{display:flex;align-items:center;gap:9px;font-size:16px}
+.owner-summary svg{width:18px;color:var(--primary)}
+.owner-summary p,.workshop .no-results{color:var(--muted-foreground)}
+.workshop .demo-tools{justify-content:flex-end;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.workshop .no-results{display:flex;align-items:center;gap:10px;padding:12px 16px;border-style:dashed}
+.workshop .portal-toast{position:fixed;z-index:60;right:16px;bottom:24px;display:flex;align-items:center;gap:12px;border:1px solid var(--border);box-shadow:var(--shadow-lg);padding:8px 14px;border-radius:var(--panel-radius);background:var(--card);max-width:min(440px,calc(100vw - 32px))}
+.workshop .portal-toast button{padding:4px 10px}
+.workshop .portal-toast p{padding:6px 0;font-weight:600}
+.workshop .panel input,.workshop select{max-width:100%}
+.workshop .panel>*{min-width:0}
+.workshop .bar>strong{font-size:13px;color:var(--secondary-foreground);background:var(--secondary);border-radius:12px;padding:5px 10px}
+.workshop details>summary{font-weight:600;text-decoration:none;padding:6px 0}
+.workshop fieldset>.bar:first-child{margin-bottom:16px}
+.workshop .panel form{min-width:0}
+.workshop :is(a,button,summary,input,textarea,select):focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+@media(max-width:1120px){.owner-summary{grid-template-columns:1fr 1fr}.owner-summary .panel:last-child{grid-column:1/-1}.workshop .service-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){
+.workshop .portal-toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+.workshop .garage{padding:20px}
+.workshop .garage select{display:block;width:100%;font-size:14px}
+.workshop .garage a{padding:10px 0 0}
+.workshop .garage>div{z-index:1}
+.workshop .garage h2{max-width:63%;font-size:18px}
+.ev-illustration{position:absolute;right:1px;top:12px;width:40%}
+.workshop .service-metrics button{padding:12px;font-size:12px}
+.workshop .owner-summary{grid-template-columns:1fr;gap:12px}
+.workshop .bar{gap:8px}
+.workshop :is(input:not([type=checkbox]),select,textarea){font-size:16px}
+.workshop button{min-height:42px}
+.workshop .panel{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:400px){.workshop .service-metrics button>svg{display:none}}
+@media print{.portal-toast,.garage{display:none!important}}
