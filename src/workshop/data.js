@@ -424,3 +424,10 @@ export async function createManagedRecord(kind,values){
  }
  localStorage.setItem(storageKey,JSON.stringify(db));
 }
+
+export async function instantSignupAvailable(signal){
+  const res=await fetch(new URL('/auth/v1/settings',url),{headers:{apikey:key},cache:'no-store',signal});
+  if(!res.ok)throw Error('Cannot check signup availability.');
+  const settings=await res.json();
+  return settings.mailer_autoconfirm===true && settings.external?.email===true && !settings.disable_signup;
+}

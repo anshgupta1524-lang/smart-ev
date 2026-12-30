@@ -13,11 +13,16 @@ html body{--primary:#007316;--primary-foreground:white;--ring:#108832;--border:#
 .access-body .access-input input{width:100%;padding:12px 44px;font-size:16px;border:1px solid #b8c3d1;background:#fbfcfe}
 .access-body input::placeholder{color:#283342}
 .access-body .access-input button{position:absolute;right:4px;color:#101822;background:transparent;border:0;padding:12px}
-.access-body form>button,.access-body .workshop .signup-link{display:flex;align-items:center;justify-content:center;gap:10px;min-height:47px;font-size:16px;font-weight:700}
-.access-body .workshop .signup-link{color:#071419;border:1px solid #9aabbf;border-radius:8px;text-decoration:none}
-.access-body .workshop a,.alt-login{font-weight:600;text-align:center;color:#006914}
-.alt-login{margin-top:16px;font-size:14px}
-.forgot-link{justify-self:end}
+.access-body form>button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:47px;font-size:16px;font-weight:700}
+.access-body h1{display:flex;align-items:center;gap:12px}
+.access-body .workshop a{font-weight:600;color:#006914;text-underline-offset:3px}
+.access-field{min-width:0}
+.access-body .access-field label{display:block;font-size:14px;margin-bottom:6px;color:#24354a}
+.access-body .access-input input:focus{border-color:#007316;outline:3px solid #00731626}
+.access-body :is(button,a):focus-visible{outline:3px solid #007316;outline-offset:3px}
+.access-body .workshop .signup-prompt{text-align:center;color:#465668;font-size:15px;margin:4px 0 0}
+.access-body .workshop .signup-prompt a{margin-left:3px;text-decoration:underline}
+.access-body [role=alert]{color:#a11a1a;margin-top:14px}
 html:not(.dark) :is([data-slot="sidebar-inset"],#portal-content){background:#fbfcfe;color:#0c1822}
 [data-sidebar="sidebar"] a[aria-current="page"]{background:linear-gradient(115deg,#007620,#008218);border-color:#00841f;box-shadow:0 4px 13px #0c9c282e}
 .ev-brand em{color:#14db33}

@@ -130,7 +130,7 @@ export default function Workshop(){
   if(!pages.some(p=>p.to===pathname) && ![...Object.values(homes),'/account','/admin/login','/login','/signup','/owner/login','/owner/signup','/forgot-password','/reset-password','/workshop'].includes(pathname)){
     return <main className="workshop mx-auto max-w-lg p-6"><section className="panel"><h1>404 - Page not found</h1><p>Check the address or return to your SmartEV dashboard.</p><Link to="/">Go to dashboard</Link></section></main>;
   }
-  if(['/owner/login','/admin/login'].includes(pathname))return <Navigate replace to="/login"/>;
+  if(['/owner/login','/admin/login','/forgot-password'].includes(pathname))return <Navigate replace to="/login"/>;
   if(import.meta.env.DEV && demo && pathname==='/login')return <Identity mode="login" previewLogin={(email,password)=>{
     const next=['owner','admin','centre'].find(r=>email===r+'@example.test' && password==='preview-'+r);
     if(!next)throw Error('Invalid preview credentials.');
@@ -142,7 +142,7 @@ export default function Workshop(){
   },'Signed out')}>Logout</button>;
   if(client && !initializing){
     if(!session){
-      const modes={'/signup':'signup','/owner/signup':'signup','/forgot-password':'forgot','/reset-password':'expired'};
+      const modes={'/signup':'signup','/owner/signup':'signup','/reset-password':'expired'};
       const mode=modes[pathname] || 'login';
       return <>{alerts}<Identity key={pathname} mode={mode}/></>;
     }

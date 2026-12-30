@@ -12,6 +12,7 @@ try {
  p.on('pageerror', e=>errors.push(e.message));
  const user={id:'identity-test',email:'owner@example.invalid',app_metadata:{},user_metadata:{}};
  const token={access_token:'test-token',refresh_token:'test-refresh',expires_in:3600,token_type:'bearer',user};
+ let limited=true;
  let immediate=false;
  let profile={role:'owner',active:true};
  const requests=[];
@@ -19,6 +20,11 @@ try {
    const req=route.request();
    const path=new URL(req.url()).pathname.split('/').pop();
    requests.push([path,req.method()]);
+   if(path==='settings')return route.fulfill({json:{external:{email:true},mailer_autoconfirm:immediate}});
+   if(path==='signup' && limited){
+     limited=false;
+     return route.fulfill({status:429,json:{code:'over_email_send_rate_limit',message:'Email rate limit exceeded'}});
+   }
    if(path==='signup'){
      assert.equal(req.postDataJSON().data.full_name,'Test Driver');
      return route.fulfill({json:immediate?token:user});
@@ -35,6 +41,11 @@ try {
  await p.waitForURL('**/login');
  await wait('Smart EV Login');
  assert.equal(await p.getByText('Admin Login').count(),0);
+ assert.equal(await p.locator('a[href="/forgot-password"]').count(),0);
+ await go('/signup');
+ await wait('Instant signup is unavailable. Contact the administrator.');
+ assert.equal(requests.filter(([path])=>path==='signup').length,0);
+ immediate=true;
  await go('/signup');
  await fill('full_name','Test Driver');
  await fill('phone','9999999999');
@@ -45,22 +56,25 @@ try {
  await wait('Passwords do not match.');
  await fill('confirm','test-only-123');
  await click('Sign Up');
- await wait('Check your inbox for a confirmation link, then sign in.');
- assert.equal(await p.locator('input[name=phone]').getAttribute('placeholder'),'Mobile Number');
- immediate=true;
+ await p.getByRole('alert').filter({hasText:'Email limit reached'}).waitFor();
+ assert(await p.locator('form button:disabled').count()===1);
+ assert.equal(await p.locator('input[name=email]').inputValue(),user.email);
+ await p.locator('form').evaluate(form=>form.requestSubmit());
+ assert.equal(requests.filter(([path])=>path==='signup').length,1);
+ await go('/signup');
  await fill('full_name','Test Driver');
  await fill('phone','9999999999');
  await fill('email',user.email);
  await fill('password','test-only-123');
  await fill('confirm','test-only-123');
+ assert.equal(await p.locator('input[name=phone]').getAttribute('placeholder'),'Mobile Number');
  await click('Sign Up');
  await p.waitForURL('**/owner');
  await click('Logout');
  await wait('Smart EV Login');
  await go('/forgot-password');
- await fill('email',user.email);
- await click('Send Reset Link');
- await wait('If this email is registered, check your inbox for a reset link.');
+ await p.waitForURL('**/login');
+ assert.equal(requests.filter(([path])=>path==='recover').length,0);
  await go('/reset-password');
  await wait('Link unavailable');
 
@@ -107,5 +121,5 @@ try {
  await click('Logout');
  await wait('Smart EV Login');
  assert.deepEqual(errors,[]);
- console.log('PASS: simulated signup, validation, recovery request, reset callback, expired link, sign-in, password change, role homes, denied routes, disabled account and logout');
+ console.log('PASS: simulated signup, validation, no reset requests, reset callback, expired link, sign-in, password change, role homes, denied routes, disabled account and logout');
 }finally{await browser.close()}
